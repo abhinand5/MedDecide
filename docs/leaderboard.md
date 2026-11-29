@@ -28,9 +28,14 @@ Unified 12-model × 9-frozen-set evaluation (35,769 items) recomputed from per-i
 
 *\*Partial coverage due to 10-option (`MedDecider`) or 16-option (`JEV`) prompt limits. †Two-set average (`panel`, `knowledge`); `confirm_general` is not measured.*
 
-## Frontier & Calibration Highlights
+## Key Capabilities & Frontier Summary
 
-- **Global 2-axis Pareto front** (General Medical Avg vs. EHR & Docs Avg): **Osler-9B** `(0.7419, 0.8375)` and `pplx-27B` `(0.7725, 0.7411)`.
+> **Efficiency–Accuracy Pareto Frontier (Both 4B & 9B):** On `Params / Latency / VRAM vs. 5-Set Macro`, **Osler-4B** (`4.55B`, `26.5 ms`, `9.6 GB`, `0.7530`) and **Osler-9B** (`8.39B`, `33.7 ms`, `17.3 GB`, `0.7801`) define the frontier — **Osler-9B** strictly outperforms `pplx-27B` (`26.1B`, `91.0 ms`, `52.9 GB`, `0.7600`) on 5-set macro at 3.1× less VRAM.
+>
+> **General Medical & Independent External Proof:** With **zero EHR tasks**, **Osler-9B** remains on the `Size vs. General Medical QA` Pareto frontier (`0.7419`, best ≤10B), ranks **#1 on Fresh Tier-2** (`0.9008`), **#1 of 11 on External Panel calibration** (`ECE 0.0229`), and **#1 / #2 on independent MedNLI** (`0.8917` 9B / `0.8910` 4B vs. `pplx-27B` `0.8748`).
+>
+> **EHR, Cardinality (2–255 Options) & Selective Abstention:** Both models beat `pplx-27B` on EHR & Clinical Docs (`+9.6 pts` 9B, `+8.6 pts` 4B), natively score up to 255 options without a 10-option verbalizer cap, and reach **98.22% accuracy at 80% coverage (99.77% at 50%)** on Clinical Docs (`mr_verdict`).
+
+- **Global 2-axis capability front** (General Medical Avg vs. EHR & Docs Avg): **Osler-9B** `(0.7419, 0.8375)` and `pplx-27B` `(0.7725, 0.7411)`.
 - **≤10B strict 5-set dominance:** **Osler-9B** dominates `Osler-4B`, `pplx-flash`, `MedDecider-9B/4B`, and `Clef-Flash` on all five headline sets (statistical tie on `knowledge` with its own `d3-flash` base).
-- **≤4B strict 5-set dominance:** **Osler-4B** dominates `MedDecider-4B` on all five headline sets and ranks **#3 overall** on 5-set macro (`0.7530`, `26.54 ms`, `9.60 GB` VRAM).
-- **Calibration & selective abstention:** **Osler-9B** achieves the lowest External Panel ECE of all 11 measured models (**`0.0229`**) and reaches **98.22%** accuracy at 80% coverage (**99.77%** at 50%) on Clinical Docs (`mr_verdict`).
+- **≤4B strict 5-set dominance:** **Osler-4B** dominates `MedDecider-4B` on all five headline sets and ranks **#3 overall** on 5-set macro (`0.7530`).
