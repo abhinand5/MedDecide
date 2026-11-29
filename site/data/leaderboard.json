@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-11-28T16:13:39Z",
+  "generated_utc": "2026-11-29T11:04:04Z",
   "links": {
     "github": "https://github.com/abhinand5/MedDecide",
     "landing_page": "https://abhinand5.github.io/MedDecide",
@@ -127,16 +127,16 @@
       "undominated_le4b": false,
       "latency": {
         "b1": {
-          "p50_ms": null,
-          "p95_ms": null,
-          "items_per_s": null,
-          "peak_vram_gb": null
+          "p50_ms": 33.71,
+          "p95_ms": 93.11,
+          "items_per_s": 23.56,
+          "peak_vram_gb": 17.32
         },
         "b16": {
-          "p50_ms": null,
-          "p95_ms": null,
-          "items_per_s": null,
-          "peak_vram_gb": null
+          "p50_ms": 41.66,
+          "p95_ms": 128.99,
+          "items_per_s": 16.8,
+          "peak_vram_gb": 21.86
         }
       },
       "sets": {
@@ -283,16 +283,16 @@
       "undominated_le4b": false,
       "latency": {
         "b1": {
-          "p50_ms": null,
-          "p95_ms": null,
-          "items_per_s": null,
-          "peak_vram_gb": null
+          "p50_ms": 90.96,
+          "p95_ms": 301.16,
+          "items_per_s": 7.95,
+          "peak_vram_gb": 52.92
         },
         "b16": {
-          "p50_ms": null,
-          "p95_ms": null,
-          "items_per_s": null,
-          "peak_vram_gb": null
+          "p50_ms": 128.12,
+          "p95_ms": 496.88,
+          "items_per_s": 4.77,
+          "peak_vram_gb": 63.52
         }
       },
       "sets": {
@@ -439,16 +439,16 @@
       "undominated_le4b": true,
       "latency": {
         "b1": {
-          "p50_ms": null,
-          "p95_ms": null,
-          "items_per_s": null,
-          "peak_vram_gb": null
+          "p50_ms": 26.54,
+          "p95_ms": 63.55,
+          "items_per_s": 29.36,
+          "peak_vram_gb": 9.6
         },
         "b16": {
-          "p50_ms": null,
-          "p95_ms": null,
-          "items_per_s": null,
-          "peak_vram_gb": null
+          "p50_ms": 27.42,
+          "p95_ms": 112.21,
+          "items_per_s": 21.34,
+          "peak_vram_gb": 16.47
         }
       },
       "sets": {
@@ -572,6 +572,156 @@
       }
     },
     {
+      "id": "elephant-1",
+      "raw_id": "elephant-1",
+      "is_osler": false,
+      "verification_tier": "verified_full",
+      "params_b": 8.95,
+      "size_tier": "<=10B",
+      "role": "General Decision Competitor (9B)",
+      "base_repo": "baselabs/elephant-1",
+      "hf_repo": "baselabs/elephant-1",
+      "hf_url": "https://huggingface.co/baselabs/elephant-1",
+      "readout_type": "slot_lm_256",
+      "non_generative": true,
+      "license": "MIT / Apache-2.0",
+      "p50_ms_b1": 75.38,
+      "peak_vram_gb": 19.48,
+      "general_medical_avg": 0.7579,
+      "ehr_docs_avg": 0.6785,
+      "five_set_macro": 0.7261,
+      "on_pareto_front": false,
+      "undominated_le10b": true,
+      "undominated_le4b": false,
+      "latency": {
+        "b1": {
+          "p50_ms": 75.38,
+          "p95_ms": 175.72,
+          "items_per_s": 10.74,
+          "peak_vram_gb": 19.48
+        }
+      },
+      "sets": {
+        "confirm_general": {
+          "status": "MEASURED",
+          "n": 5988,
+          "scored": 5986,
+          "coverage": 0.9997,
+          "accuracy": 0.8968,
+          "ci_lo": 0.8886,
+          "ci_hi": 0.9044,
+          "macro": 0.8058,
+          "brier": 0.1524,
+          "ece": 0.0185,
+          "readout_health": "PASS"
+        },
+        "knowledge": {
+          "status": "MEASURED",
+          "n": 5456,
+          "scored": 5435,
+          "coverage": 0.9962,
+          "accuracy": 0.7345,
+          "ci_lo": 0.7227,
+          "ci_hi": 0.7468,
+          "macro": 0.762,
+          "brier": 0.3559,
+          "ece": 0.0412,
+          "readout_health": "PASS"
+        },
+        "mednli_test": {
+          "status": "MEASURED",
+          "n": 1422,
+          "scored": 1422,
+          "coverage": 1.0,
+          "accuracy": 0.8713,
+          "ci_lo": 0.8544,
+          "ci_hi": 0.8889,
+          "macro": 0.8713,
+          "brier": 0.1973,
+          "ece": 0.0345,
+          "readout_health": "PASS"
+        },
+        "mimic_heldout": {
+          "status": "MEASURED",
+          "n": 110,
+          "scored": 110,
+          "coverage": 1.0,
+          "accuracy": 0.7273,
+          "ci_lo": 0.6455,
+          "ci_hi": 0.8091,
+          "macro": 0.8032,
+          "brier": 0.3886,
+          "ece": 0.1049,
+          "readout_health": "PASS"
+        },
+        "mimic_suite": {
+          "status": "MEASURED",
+          "n": 4253,
+          "scored": 4253,
+          "coverage": 1.0,
+          "accuracy": 0.6558,
+          "ci_lo": 0.6412,
+          "ci_hi": 0.6704,
+          "macro": 0.6647,
+          "brier": 0.4652,
+          "ece": 0.0521,
+          "readout_health": "PASS"
+        },
+        "mr_heldout_test": {
+          "status": "MEASURED",
+          "n": 584,
+          "scored": 584,
+          "coverage": 1.0,
+          "accuracy": 0.8219,
+          "ci_lo": 0.7911,
+          "ci_hi": 0.8527,
+          "macro": 0.7806,
+          "brier": 0.2905,
+          "ece": 0.0936,
+          "readout_health": "PASS"
+        },
+        "mr_verdict": {
+          "status": "MEASURED",
+          "n": 13103,
+          "scored": 13102,
+          "coverage": 0.9999,
+          "accuracy": 0.7012,
+          "ci_lo": 0.6929,
+          "ci_hi": 0.7092,
+          "macro": 0.7079,
+          "brier": 0.417,
+          "ece": 0.123,
+          "readout_health": "PASS"
+        },
+        "pairs_test": {
+          "status": "MEASURED",
+          "n": 500,
+          "scored": 500,
+          "coverage": 1.0,
+          "accuracy": 0.934,
+          "ci_lo": 0.912,
+          "ci_hi": 0.956,
+          "macro": 0.934,
+          "brier": 0.1286,
+          "ece": 0.0851,
+          "readout_health": "PASS"
+        },
+        "panel": {
+          "status": "MEASURED",
+          "n": 4353,
+          "scored": 4353,
+          "coverage": 1.0,
+          "accuracy": 0.6423,
+          "ci_lo": 0.6288,
+          "ci_hi": 0.6566,
+          "macro": 0.6933,
+          "brier": 0.4779,
+          "ece": 0.0873,
+          "readout_health": "PASS"
+        }
+      }
+    },
+    {
       "id": "d3-flash",
       "raw_id": "d3-flash",
       "is_osler": false,
@@ -595,16 +745,16 @@
       "undominated_le4b": false,
       "latency": {
         "b1": {
-          "p50_ms": null,
-          "p95_ms": null,
-          "items_per_s": null,
-          "peak_vram_gb": null
+          "p50_ms": 33.8,
+          "p95_ms": 93.08,
+          "items_per_s": 23.38,
+          "peak_vram_gb": 17.32
         },
         "b16": {
-          "p50_ms": null,
-          "p95_ms": null,
-          "items_per_s": null,
-          "peak_vram_gb": null
+          "p50_ms": 41.26,
+          "p95_ms": 128.49,
+          "items_per_s": 16.83,
+          "peak_vram_gb": 21.86
         }
       },
       "sets": {
@@ -728,6 +878,162 @@
       }
     },
     {
+      "id": "pplx-flash-v1.3",
+      "raw_id": "pplx-flash-v1.3",
+      "is_osler": false,
+      "verification_tier": "verified_full",
+      "params_b": 4.54,
+      "size_tier": "<=4B",
+      "role": "General Decision Competitor (4B)",
+      "base_repo": "perplexity-ai/pplx-decider-flash-v1.3",
+      "hf_repo": "perplexity-ai/pplx-decider-flash-v1.3",
+      "hf_url": "https://huggingface.co/perplexity-ai/pplx-decider-flash-v1.3",
+      "readout_type": "option_code_255_marker",
+      "non_generative": false,
+      "license": "Apache-2.0",
+      "p50_ms_b1": 37.34,
+      "peak_vram_gb": 16.2,
+      "general_medical_avg": 0.7143,
+      "ehr_docs_avg": 0.6933,
+      "five_set_macro": 0.7059,
+      "on_pareto_front": false,
+      "undominated_le10b": false,
+      "undominated_le4b": true,
+      "latency": {
+        "b1": {
+          "p50_ms": 37.34,
+          "p95_ms": 100.9,
+          "items_per_s": 21.25,
+          "peak_vram_gb": 16.2
+        },
+        "b16": {
+          "p50_ms": 42.57,
+          "p95_ms": 128.97,
+          "items_per_s": 16.9,
+          "peak_vram_gb": 16.2
+        }
+      },
+      "sets": {
+        "confirm_general": {
+          "status": "MEASURED",
+          "n": 5988,
+          "scored": 5986,
+          "coverage": 0.9997,
+          "accuracy": 0.8963,
+          "ci_lo": 0.8886,
+          "ci_hi": 0.9043,
+          "macro": 0.799,
+          "brier": 0.1525,
+          "ece": 0.0307,
+          "readout_health": "PASS"
+        },
+        "knowledge": {
+          "status": "MEASURED",
+          "n": 5456,
+          "scored": 5435,
+          "coverage": 0.9962,
+          "accuracy": 0.6874,
+          "ci_lo": 0.6745,
+          "ci_hi": 0.6995,
+          "macro": 0.7182,
+          "brier": 0.4275,
+          "ece": 0.0892,
+          "readout_health": "PASS"
+        },
+        "mednli_test": {
+          "status": "MEASURED",
+          "n": 1422,
+          "scored": 1422,
+          "coverage": 1.0,
+          "accuracy": 0.8418,
+          "ci_lo": 0.8214,
+          "ci_hi": 0.8608,
+          "macro": 0.8418,
+          "brier": 0.2444,
+          "ece": 0.0394,
+          "readout_health": "PASS"
+        },
+        "mimic_heldout": {
+          "status": "MEASURED",
+          "n": 110,
+          "scored": 110,
+          "coverage": 1.0,
+          "accuracy": 0.7273,
+          "ci_lo": 0.6364,
+          "ci_hi": 0.8091,
+          "macro": 0.794,
+          "brier": 0.426,
+          "ece": 0.1611,
+          "readout_health": "PASS"
+        },
+        "mimic_suite": {
+          "status": "MEASURED",
+          "n": 4253,
+          "scored": 4253,
+          "coverage": 1.0,
+          "accuracy": 0.6257,
+          "ci_lo": 0.6104,
+          "ci_hi": 0.64,
+          "macro": 0.6359,
+          "brier": 0.5113,
+          "ece": 0.1078,
+          "readout_health": "PASS"
+        },
+        "mr_heldout_test": {
+          "status": "MEASURED",
+          "n": 584,
+          "scored": 584,
+          "coverage": 1.0,
+          "accuracy": 0.8271,
+          "ci_lo": 0.7962,
+          "ci_hi": 0.8596,
+          "macro": 0.7429,
+          "brier": 0.2568,
+          "ece": 0.0534,
+          "readout_health": "PASS"
+        },
+        "mr_verdict": {
+          "status": "MEASURED",
+          "n": 13103,
+          "scored": 13102,
+          "coverage": 0.9999,
+          "accuracy": 0.761,
+          "ci_lo": 0.7533,
+          "ci_hi": 0.7682,
+          "macro": 0.6999,
+          "brier": 0.3548,
+          "ece": 0.1086,
+          "readout_health": "PASS"
+        },
+        "pairs_test": {
+          "status": "MEASURED",
+          "n": 500,
+          "scored": 500,
+          "coverage": 1.0,
+          "accuracy": 0.884,
+          "ci_lo": 0.856,
+          "ci_hi": 0.91,
+          "macro": 0.884,
+          "brier": 0.1803,
+          "ece": 0.0477,
+          "readout_health": "PASS"
+        },
+        "panel": {
+          "status": "MEASURED",
+          "n": 4353,
+          "scored": 4353,
+          "coverage": 1.0,
+          "accuracy": 0.5594,
+          "ci_lo": 0.5447,
+          "ci_hi": 0.5743,
+          "macro": 0.6435,
+          "brier": 0.6068,
+          "ece": 0.1915,
+          "readout_health": "PASS"
+        }
+      }
+    },
+    {
       "id": "pplx-flash",
       "raw_id": "pplx-flash",
       "is_osler": false,
@@ -751,16 +1057,16 @@
       "undominated_le4b": true,
       "latency": {
         "b1": {
-          "p50_ms": null,
-          "p95_ms": null,
-          "items_per_s": null,
-          "peak_vram_gb": null
+          "p50_ms": 25.51,
+          "p95_ms": 59.84,
+          "items_per_s": 30.95,
+          "peak_vram_gb": 9.58
         },
         "b16": {
-          "p50_ms": null,
-          "p95_ms": null,
-          "items_per_s": null,
-          "peak_vram_gb": null
+          "p50_ms": 25.89,
+          "p95_ms": 103.99,
+          "items_per_s": 23.01,
+          "peak_vram_gb": 16.44
         }
       },
       "sets": {
@@ -877,7 +1183,7 @@
       "verification_tier": "verified_full",
       "params_b": 9.0,
       "size_tier": "<=10B",
-      "role": "General System-One Competitor (9B)",
+      "role": "General Decision Competitor (9B)",
       "base_repo": "Cloudflare/clef-flash",
       "hf_repo": "Cloudflare/clef-flash",
       "hf_url": "https://huggingface.co/Cloudflare/clef-flash",
@@ -1290,7 +1596,7 @@
       "id": "Qwen3.5-9B",
       "raw_id": "Qwen3.5-9B",
       "is_osler": false,
-      "verification_tier": "verified_partial",
+      "verification_tier": "verified_full",
       "params_b": 9.0,
       "size_tier": "<=10B",
       "role": "Raw Zero-Shot LLM Backbone (9B)",
@@ -1302,14 +1608,27 @@
       "license": "Apache-2.0",
       "p50_ms_b1": null,
       "peak_vram_gb": null,
-      "general_medical_avg": 0.6097,
+      "general_medical_avg": 0.7029,
       "ehr_docs_avg": 0.6172,
-      "five_set_macro": null,
+      "five_set_macro": 0.6686,
       "on_pareto_front": false,
       "undominated_le10b": false,
       "undominated_le4b": false,
       "latency": {},
       "sets": {
+        "confirm_general": {
+          "status": "MEASURED",
+          "n": 5988,
+          "scored": 5988,
+          "coverage": 1.0,
+          "accuracy": 0.8894,
+          "ci_lo": 0.8813,
+          "ci_hi": 0.8975,
+          "macro": 0.7944,
+          "brier": 0.1675,
+          "ece": 0.0561,
+          "readout_health": "PASS"
+        },
         "knowledge": {
           "status": "MEASURED",
           "n": 5456,
@@ -1363,17 +1682,17 @@
           "readout_health": "PASS"
         },
         "mr_heldout_test": {
-          "status": "NOT MEASURED \u2014 prediction file absent",
+          "status": "MEASURED",
           "n": 584,
-          "scored": 0,
-          "coverage": null,
-          "accuracy": null,
-          "ci_lo": null,
-          "ci_hi": null,
-          "macro": null,
-          "brier": null,
-          "ece": null,
-          "readout_health": null
+          "scored": 584,
+          "coverage": 1.0,
+          "accuracy": 0.8236,
+          "ci_lo": 0.7928,
+          "ci_hi": 0.8545,
+          "macro": 0.7152,
+          "brier": 0.2943,
+          "ece": 0.0765,
+          "readout_health": "PASS"
         },
         "mr_verdict": {
           "status": "MEASURED",
@@ -1386,6 +1705,19 @@
           "macro": 0.5953,
           "brier": 0.5789,
           "ece": 0.2366,
+          "readout_health": "PASS"
+        },
+        "pairs_test": {
+          "status": "MEASURED",
+          "n": 500,
+          "scored": 500,
+          "coverage": 1.0,
+          "accuracy": 0.908,
+          "ci_lo": 0.882,
+          "ci_hi": 0.932,
+          "macro": 0.908,
+          "brier": 0.1305,
+          "ece": 0.0384,
           "readout_health": "PASS"
         },
         "panel": {
@@ -1407,10 +1739,10 @@
       "id": "JEV-9B",
       "raw_id": "JEV-9B",
       "is_osler": false,
-      "verification_tier": "verified_partial",
+      "verification_tier": "verified_full",
       "params_b": 9.0,
       "size_tier": "<=10B",
-      "role": "General System-One Competitor (9B)",
+      "role": "General Decision Competitor (9B)",
       "base_repo": "autotrust/JEV-9B",
       "hf_repo": "autotrust/JEV-9B",
       "hf_url": "https://huggingface.co/autotrust/JEV-9B",
@@ -1419,26 +1751,26 @@
       "license": "Apache-2.0",
       "p50_ms_b1": null,
       "peak_vram_gb": null,
-      "general_medical_avg": 0.5787,
+      "general_medical_avg": 0.6839,
       "ehr_docs_avg": 0.6094,
-      "five_set_macro": null,
+      "five_set_macro": 0.6541,
       "on_pareto_front": false,
       "undominated_le10b": false,
       "undominated_le4b": false,
       "latency": {},
       "sets": {
         "confirm_general": {
-          "status": "NOT MEASURED \u2014 prediction file absent",
+          "status": "MEASURED",
           "n": 5988,
-          "scored": 0,
-          "coverage": null,
-          "accuracy": null,
-          "ci_lo": null,
-          "ci_hi": null,
-          "macro": null,
-          "brier": null,
-          "ece": null,
-          "readout_health": null
+          "scored": 5959,
+          "coverage": 0.9952,
+          "accuracy": 0.8943,
+          "ci_lo": 0.8864,
+          "ci_hi": 0.902,
+          "macro": 0.8014,
+          "brier": 0.1583,
+          "ece": 0.0162,
+          "readout_health": "PASS"
         },
         "knowledge": {
           "status": "MEASURED",
@@ -1550,7 +1882,7 @@
       "id": "Qwen3.5-4B",
       "raw_id": "Qwen3.5-4B",
       "is_osler": false,
-      "verification_tier": "verified_partial",
+      "verification_tier": "verified_full",
       "params_b": 4.0,
       "size_tier": "<=4B",
       "role": "Raw Zero-Shot LLM Backbone (4B)",
@@ -1562,14 +1894,27 @@
       "license": "Apache-2.0",
       "p50_ms_b1": null,
       "peak_vram_gb": null,
-      "general_medical_avg": 0.5497,
+      "general_medical_avg": 0.6594,
       "ehr_docs_avg": 0.5889,
-      "five_set_macro": null,
+      "five_set_macro": 0.6312,
       "on_pareto_front": false,
       "undominated_le10b": false,
       "undominated_le4b": false,
       "latency": {},
       "sets": {
+        "confirm_general": {
+          "status": "MEASURED",
+          "n": 5988,
+          "scored": 5988,
+          "coverage": 1.0,
+          "accuracy": 0.8789,
+          "ci_lo": 0.8704,
+          "ci_hi": 0.8873,
+          "macro": 0.7835,
+          "brier": 0.193,
+          "ece": 0.0562,
+          "readout_health": "PASS"
+        },
         "knowledge": {
           "status": "MEASURED",
           "n": 5456,
@@ -1623,17 +1968,17 @@
           "readout_health": "PASS"
         },
         "mr_heldout_test": {
-          "status": "NOT MEASURED \u2014 prediction file absent",
+          "status": "MEASURED",
           "n": 584,
-          "scored": 0,
-          "coverage": null,
-          "accuracy": null,
-          "ci_lo": null,
-          "ci_hi": null,
-          "macro": null,
-          "brier": null,
-          "ece": null,
-          "readout_health": null
+          "scored": 584,
+          "coverage": 1.0,
+          "accuracy": 0.8408,
+          "ci_lo": 0.8099,
+          "ci_hi": 0.8699,
+          "macro": 0.6688,
+          "brier": 0.2285,
+          "ece": 0.0529,
+          "readout_health": "PASS"
         },
         "mr_verdict": {
           "status": "MEASURED",
@@ -1647,6 +1992,19 @@
           "brier": 0.5532,
           "ece": 0.1981,
           "readout_health": "READOUT_FAIL \u2014 1 of 7 templates"
+        },
+        "pairs_test": {
+          "status": "MEASURED",
+          "n": 500,
+          "scored": 500,
+          "coverage": 1.0,
+          "accuracy": 0.684,
+          "ci_lo": 0.644,
+          "ci_hi": 0.724,
+          "macro": 0.684,
+          "brier": 0.4062,
+          "ece": 0.1672,
+          "readout_health": "PASS"
         },
         "panel": {
           "status": "MEASURED",
@@ -1667,8 +2025,8 @@
       "id": "d1-2B",
       "raw_id": "d1-2B",
       "is_osler": false,
-      "verification_tier": "verified_partial",
-      "params_b": 2.0,
+      "verification_tier": "verified_full",
+      "params_b": 1.92,
       "size_tier": "<=4B",
       "role": "Sub-4B Edge Competitor (2B)",
       "base_repo": "LiquidAI/d1-2B",
@@ -1677,16 +2035,36 @@
       "readout_type": "system_one",
       "non_generative": false,
       "license": "LFM-Open-1.0",
-      "p50_ms_b1": null,
-      "peak_vram_gb": null,
-      "general_medical_avg": 0.4407,
+      "p50_ms_b1": 11.56,
+      "peak_vram_gb": 3.8,
+      "general_medical_avg": 0.5819,
       "ehr_docs_avg": 0.6328,
-      "five_set_macro": null,
+      "five_set_macro": 0.6023,
       "on_pareto_front": false,
       "undominated_le10b": false,
       "undominated_le4b": false,
-      "latency": {},
+      "latency": {
+        "b1": {
+          "p50_ms": 11.56,
+          "p95_ms": 25.91,
+          "items_per_s": 70.97,
+          "peak_vram_gb": 3.8
+        }
+      },
       "sets": {
+        "confirm_general": {
+          "status": "MEASURED",
+          "n": 5988,
+          "scored": 5988,
+          "coverage": 1.0,
+          "accuracy": 0.8644,
+          "ci_lo": 0.8557,
+          "ci_hi": 0.8729,
+          "macro": 0.7701,
+          "brier": 0.1942,
+          "ece": 0.0313,
+          "readout_health": "PASS"
+        },
         "knowledge": {
           "status": "MEASURED",
           "n": 5456,
@@ -1713,6 +2091,19 @@
           "ece": 0.0711,
           "readout_health": "PASS"
         },
+        "mimic_heldout": {
+          "status": "MEASURED",
+          "n": 110,
+          "scored": 110,
+          "coverage": 1.0,
+          "accuracy": 0.6455,
+          "ci_lo": 0.5545,
+          "ci_hi": 0.7273,
+          "macro": 0.7185,
+          "brier": 0.6263,
+          "ece": 0.3013,
+          "readout_health": "PASS"
+        },
         "mimic_suite": {
           "status": "MEASURED",
           "n": 4253,
@@ -1726,6 +2117,19 @@
           "ece": 0.0722,
           "readout_health": "READOUT_FAIL \u2014 1 of 9 templates"
         },
+        "mr_heldout_test": {
+          "status": "MEASURED",
+          "n": 584,
+          "scored": 584,
+          "coverage": 1.0,
+          "accuracy": 0.4247,
+          "ci_lo": 0.3853,
+          "ci_hi": 0.4658,
+          "macro": 0.5442,
+          "brier": 0.5321,
+          "ece": 0.1875,
+          "readout_health": "READOUT_FAIL \u2014 1 of 3 templates"
+        },
         "mr_verdict": {
           "status": "MEASURED",
           "n": 13103,
@@ -1737,6 +2141,19 @@
           "macro": 0.6085,
           "brier": 0.3939,
           "ece": 0.0654,
+          "readout_health": "PASS"
+        },
+        "pairs_test": {
+          "status": "MEASURED",
+          "n": 500,
+          "scored": 500,
+          "coverage": 1.0,
+          "accuracy": 0.78,
+          "ci_lo": 0.744,
+          "ci_hi": 0.814,
+          "macro": 0.78,
+          "brier": 0.3093,
+          "ece": 0.0662,
           "readout_health": "PASS"
         },
         "panel": {
@@ -1770,6 +2187,26 @@
             "brier": 0.1842,
             "ece": 0.0418
           },
+          "pplx-flash-v1.3": {
+            "accuracy": 0.8769,
+            "brier": 0.1768,
+            "ece": 0.0293
+          },
+          "JEV-9B": {
+            "accuracy": 0.8749,
+            "brier": 0.1992,
+            "ece": 0.0525
+          },
+          "Qwen3.5-4B": {
+            "accuracy": 0.8729,
+            "brier": 0.181,
+            "ece": 0.0287
+          },
+          "Qwen3.5-9B": {
+            "accuracy": 0.8681,
+            "brier": 0.1913,
+            "ece": 0.0517
+          },
           "MedDecider-4B": {
             "accuracy": 0.8647,
             "brier": 0.1867,
@@ -1790,6 +2227,11 @@
             "brier": 0.2411,
             "ece": 0.1404
           },
+          "elephant-1": {
+            "accuracy": 0.856,
+            "brier": 0.2026,
+            "ece": 0.0283
+          },
           "d3-flash": {
             "accuracy": 0.8471,
             "brier": 0.2097,
@@ -1799,6 +2241,11 @@
             "accuracy": 0.8278,
             "brier": 0.2659,
             "ece": 0.1365
+          },
+          "d1-2B": {
+            "accuracy": 0.79,
+            "brier": 0.2788,
+            "ece": 0.0482
           }
         }
       },
@@ -1814,6 +2261,31 @@
             "accuracy": 0.9248,
             "brier": 0.1465,
             "ece": 0.0921
+          },
+          "elephant-1": {
+            "accuracy": 0.9117,
+            "brier": 0.1321,
+            "ece": 0.0246
+          },
+          "d1-2B": {
+            "accuracy": 0.8949,
+            "brier": 0.1662,
+            "ece": 0.095
+          },
+          "pplx-flash-v1.3": {
+            "accuracy": 0.8748,
+            "brier": 0.1724,
+            "ece": 0.0545
+          },
+          "JEV-9B": {
+            "accuracy": 0.8667,
+            "brier": 0.1676,
+            "ece": 0.0649
+          },
+          "Qwen3.5-9B": {
+            "accuracy": 0.8604,
+            "brier": 0.2082,
+            "ece": 0.0852
           },
           "Clef-Flash": {
             "accuracy": 0.8482,
@@ -1844,6 +2316,11 @@
             "accuracy": 0.8227,
             "brier": 0.2946,
             "ece": 0.1299
+          },
+          "Qwen3.5-4B": {
+            "accuracy": 0.8129,
+            "brier": 0.3349,
+            "ece": 0.1461
           }
         }
       },
@@ -1865,10 +2342,35 @@
             "brier": 0.0962,
             "ece": 0.0443
           },
+          "elephant-1": {
+            "accuracy": 0.934,
+            "brier": 0.1076,
+            "ece": 0.0415
+          },
           "d3-flash": {
             "accuracy": 0.9336,
             "brier": 0.113,
             "ece": 0.0455
+          },
+          "JEV-9B": {
+            "accuracy": 0.9322,
+            "brier": 0.1067,
+            "ece": 0.036
+          },
+          "Qwen3.5-9B": {
+            "accuracy": 0.9308,
+            "brier": 0.1164,
+            "ece": 0.0482
+          },
+          "pplx-flash-v1.3": {
+            "accuracy": 0.9308,
+            "brier": 0.1133,
+            "ece": 0.0411
+          },
+          "d1-2B": {
+            "accuracy": 0.9304,
+            "brier": 0.1151,
+            "ece": 0.0187
           },
           "Osler-4B": {
             "accuracy": 0.9299,
@@ -1889,6 +2391,11 @@
             "accuracy": 0.9258,
             "brier": 0.1183,
             "ece": 0.0446
+          },
+          "Qwen3.5-4B": {
+            "accuracy": 0.9249,
+            "brier": 0.1223,
+            "ece": 0.0401
           }
         }
       }
@@ -1912,6 +2419,11 @@
             "brier": 0.3793,
             "ece": 0.0471
           },
+          "elephant-1": {
+            "accuracy": 0.7102,
+            "brier": 0.3846,
+            "ece": 0.0467
+          },
           "MedDecider-9B": {
             "accuracy": 0.6761,
             "brier": 0.4194,
@@ -1926,6 +2438,11 @@
             "accuracy": 0.6605,
             "brier": 0.4921,
             "ece": 0.158
+          },
+          "pplx-flash-v1.3": {
+            "accuracy": 0.6603,
+            "brier": 0.4541,
+            "ece": 0.0875
           },
           "Qwen3.5-9B": {
             "accuracy": 0.6543,
@@ -1967,6 +2484,11 @@
             "brier": 0.1698,
             "ece": 0.032
           },
+          "elephant-1": {
+            "accuracy": 0.8138,
+            "brier": 0.2618,
+            "ece": 0.0325
+          },
           "Osler-9B": {
             "accuracy": 0.7934,
             "brier": 0.2911,
@@ -1981,6 +2503,11 @@
             "accuracy": 0.7769,
             "brier": 0.2927,
             "ece": 0.0538
+          },
+          "pplx-flash-v1.3": {
+            "accuracy": 0.7761,
+            "brier": 0.3406,
+            "ece": 0.0994
           },
           "pplx-flash": {
             "accuracy": 0.7588,
@@ -2039,6 +2566,11 @@
             "brier": 0.5888,
             "ece": 0.0669
           },
+          "elephant-1": {
+            "accuracy": 0.464,
+            "brier": 0.6373,
+            "ece": 0.1392
+          },
           "d3-flash": {
             "accuracy": 0.459,
             "brier": 0.6335,
@@ -2063,6 +2595,11 @@
             "accuracy": 0.407,
             "brier": 0.7158,
             "ece": 0.1427
+          },
+          "pplx-flash-v1.3": {
+            "accuracy": 0.4,
+            "brier": 0.7617,
+            "ece": 0.2507
           },
           "MedDecider-4B": {
             "accuracy": 0.399,
@@ -2113,6 +2650,16 @@
             "accuracy": 0.784,
             "brier": 0.3336,
             "ece": 0.0706
+          },
+          "pplx-flash-v1.3": {
+            "accuracy": 0.784,
+            "brier": 0.3316,
+            "ece": 0.1036
+          },
+          "elephant-1": {
+            "accuracy": 0.776,
+            "brier": 0.2825,
+            "ece": 0.1112
           },
           "Qwen3.5-9B": {
             "accuracy": 0.752,
@@ -2174,6 +2721,11 @@
             "brier": 0.2845,
             "ece": 0.0568
           },
+          "elephant-1": {
+            "accuracy": 0.8149,
+            "brier": 0.2997,
+            "ece": 0.0985
+          },
           "JEV-9B": {
             "accuracy": 0.8021,
             "brier": 0.3032,
@@ -2198,6 +2750,11 @@
             "accuracy": 0.7851,
             "brier": 0.3506,
             "ece": 0.1394
+          },
+          "pplx-flash-v1.3": {
+            "accuracy": 0.7851,
+            "brier": 0.3293,
+            "ece": 0.1121
           },
           "MedDecider-4B": {
             "accuracy": 0.7809,
@@ -2224,15 +2781,20 @@
       "medical_question_pairs": {
         "n": 295,
         "models": {
+          "pplx-27B": {
+            "accuracy": 0.9322,
+            "brier": 0.1103,
+            "ece": 0.0451
+          },
           "pplx-flash": {
             "accuracy": 0.9322,
             "brier": 0.1378,
             "ece": 0.0923
           },
-          "pplx-27B": {
-            "accuracy": 0.9322,
-            "brier": 0.1103,
-            "ece": 0.0451
+          "pplx-flash-v1.3": {
+            "accuracy": 0.9254,
+            "brier": 0.1239,
+            "ece": 0.0273
           },
           "MedDecider-4B": {
             "accuracy": 0.922,
@@ -2248,6 +2810,11 @@
             "accuracy": 0.8847,
             "brier": 0.1925,
             "ece": 0.1332
+          },
+          "elephant-1": {
+            "accuracy": 0.8814,
+            "brier": 0.1651,
+            "ece": 0.0703
           },
           "Qwen3.5-9B": {
             "accuracy": 0.878,
@@ -2289,6 +2856,11 @@
       "medxpertqa_text": {
         "n": 1000,
         "models": {
+          "elephant-1": {
+            "accuracy": 0.487,
+            "brier": 0.6822,
+            "ece": 0.1234
+          },
           "pplx-27B": {
             "accuracy": 0.375,
             "brier": 0.8383,
@@ -2313,6 +2885,11 @@
             "accuracy": 0.258,
             "brier": 0.8892,
             "ece": 0.1709
+          },
+          "pplx-flash-v1.3": {
+            "accuracy": 0.251,
+            "brier": 1.0429,
+            "ece": 0.3837
           },
           "Osler-4B": {
             "accuracy": 0.244,
@@ -2364,6 +2941,11 @@
             "brier": 0.3384,
             "ece": 0.0699
           },
+          "elephant-1": {
+            "accuracy": 0.7362,
+            "brier": 0.378,
+            "ece": 0.0501
+          },
           "d3-flash": {
             "accuracy": 0.7081,
             "brier": 0.4025,
@@ -2378,6 +2960,11 @@
             "accuracy": 0.6953,
             "brier": 0.4264,
             "ece": 0.0617
+          },
+          "pplx-flash-v1.3": {
+            "accuracy": 0.6799,
+            "brier": 0.444,
+            "ece": 0.0978
           },
           "Qwen3.5-9B": {
             "accuracy": 0.6671,
@@ -2424,6 +3011,11 @@
             "brier": 0.4246,
             "ece": 0.0804
           },
+          "elephant-1": {
+            "accuracy": 0.6934,
+            "brier": 0.4708,
+            "ece": 0.1017
+          },
           "Osler-9B": {
             "accuracy": 0.6887,
             "brier": 0.4636,
@@ -2438,6 +3030,11 @@
             "accuracy": 0.6792,
             "brier": 0.4796,
             "ece": 0.1529
+          },
+          "pplx-flash-v1.3": {
+            "accuracy": 0.6792,
+            "brier": 0.4834,
+            "ece": 0.1196
           },
           "Qwen3.5-9B": {
             "accuracy": 0.6698,
@@ -2921,6 +3518,92 @@
           "acc": 0.9746
         }
       ],
+      "elephant-1": [
+        {
+          "bin": 3,
+          "mid": 0.233,
+          "n": 3,
+          "conf": 0.2575,
+          "acc": 0.0
+        },
+        {
+          "bin": 4,
+          "mid": 0.3,
+          "n": 12,
+          "conf": 0.3124,
+          "acc": 0.1667
+        },
+        {
+          "bin": 5,
+          "mid": 0.367,
+          "n": 21,
+          "conf": 0.3694,
+          "acc": 0.2381
+        },
+        {
+          "bin": 6,
+          "mid": 0.433,
+          "n": 58,
+          "conf": 0.4378,
+          "acc": 0.2586
+        },
+        {
+          "bin": 7,
+          "mid": 0.5,
+          "n": 115,
+          "conf": 0.5098,
+          "acc": 0.5217
+        },
+        {
+          "bin": 8,
+          "mid": 0.567,
+          "n": 211,
+          "conf": 0.5681,
+          "acc": 0.5213
+        },
+        {
+          "bin": 9,
+          "mid": 0.633,
+          "n": 166,
+          "conf": 0.6349,
+          "acc": 0.6024
+        },
+        {
+          "bin": 10,
+          "mid": 0.7,
+          "n": 173,
+          "conf": 0.6997,
+          "acc": 0.6416
+        },
+        {
+          "bin": 11,
+          "mid": 0.767,
+          "n": 194,
+          "conf": 0.7695,
+          "acc": 0.7165
+        },
+        {
+          "bin": 12,
+          "mid": 0.833,
+          "n": 294,
+          "conf": 0.8361,
+          "acc": 0.8367
+        },
+        {
+          "bin": 13,
+          "mid": 0.9,
+          "n": 535,
+          "conf": 0.9025,
+          "acc": 0.8916
+        },
+        {
+          "bin": 14,
+          "mid": 0.967,
+          "n": 4204,
+          "conf": 0.9884,
+          "acc": 0.976
+        }
+      ],
       "pplx-27B": [
         {
           "bin": 3,
@@ -3091,6 +3774,99 @@
           "n": 4036,
           "conf": 0.9802,
           "acc": 0.977
+        }
+      ],
+      "pplx-flash-v1.3": [
+        {
+          "bin": 2,
+          "mid": 0.167,
+          "n": 1,
+          "conf": 0.1967,
+          "acc": 0.0
+        },
+        {
+          "bin": 3,
+          "mid": 0.233,
+          "n": 1,
+          "conf": 0.2252,
+          "acc": 0.0
+        },
+        {
+          "bin": 4,
+          "mid": 0.3,
+          "n": 7,
+          "conf": 0.3049,
+          "acc": 0.0
+        },
+        {
+          "bin": 5,
+          "mid": 0.367,
+          "n": 40,
+          "conf": 0.3715,
+          "acc": 0.225
+        },
+        {
+          "bin": 6,
+          "mid": 0.433,
+          "n": 52,
+          "conf": 0.4359,
+          "acc": 0.2885
+        },
+        {
+          "bin": 7,
+          "mid": 0.5,
+          "n": 96,
+          "conf": 0.5076,
+          "acc": 0.3333
+        },
+        {
+          "bin": 8,
+          "mid": 0.567,
+          "n": 120,
+          "conf": 0.5648,
+          "acc": 0.4333
+        },
+        {
+          "bin": 9,
+          "mid": 0.633,
+          "n": 91,
+          "conf": 0.6357,
+          "acc": 0.6044
+        },
+        {
+          "bin": 10,
+          "mid": 0.7,
+          "n": 169,
+          "conf": 0.7006,
+          "acc": 0.6213
+        },
+        {
+          "bin": 11,
+          "mid": 0.767,
+          "n": 186,
+          "conf": 0.767,
+          "acc": 0.7097
+        },
+        {
+          "bin": 12,
+          "mid": 0.833,
+          "n": 230,
+          "conf": 0.8354,
+          "acc": 0.6913
+        },
+        {
+          "bin": 13,
+          "mid": 0.9,
+          "n": 483,
+          "conf": 0.9041,
+          "acc": 0.8323
+        },
+        {
+          "bin": 14,
+          "mid": 0.967,
+          "n": 4510,
+          "conf": 0.9855,
+          "acc": 0.9765
         }
       ]
     },
@@ -3553,6 +4329,99 @@
           "acc": 0.9228
         }
       ],
+      "elephant-1": [
+        {
+          "bin": 2,
+          "mid": 0.167,
+          "n": 2,
+          "conf": 0.1987,
+          "acc": 0.5
+        },
+        {
+          "bin": 3,
+          "mid": 0.233,
+          "n": 34,
+          "conf": 0.2443,
+          "acc": 0.2353
+        },
+        {
+          "bin": 4,
+          "mid": 0.3,
+          "n": 119,
+          "conf": 0.3077,
+          "acc": 0.2437
+        },
+        {
+          "bin": 5,
+          "mid": 0.367,
+          "n": 215,
+          "conf": 0.3687,
+          "acc": 0.2837
+        },
+        {
+          "bin": 6,
+          "mid": 0.433,
+          "n": 276,
+          "conf": 0.4336,
+          "acc": 0.2826
+        },
+        {
+          "bin": 7,
+          "mid": 0.5,
+          "n": 677,
+          "conf": 0.5084,
+          "acc": 0.4357
+        },
+        {
+          "bin": 8,
+          "mid": 0.567,
+          "n": 993,
+          "conf": 0.5661,
+          "acc": 0.4914
+        },
+        {
+          "bin": 9,
+          "mid": 0.633,
+          "n": 893,
+          "conf": 0.6332,
+          "acc": 0.5286
+        },
+        {
+          "bin": 10,
+          "mid": 0.7,
+          "n": 908,
+          "conf": 0.7011,
+          "acc": 0.5253
+        },
+        {
+          "bin": 11,
+          "mid": 0.767,
+          "n": 883,
+          "conf": 0.7669,
+          "acc": 0.5798
+        },
+        {
+          "bin": 12,
+          "mid": 0.833,
+          "n": 942,
+          "conf": 0.834,
+          "acc": 0.6104
+        },
+        {
+          "bin": 13,
+          "mid": 0.9,
+          "n": 1138,
+          "conf": 0.9019,
+          "acc": 0.5896
+        },
+        {
+          "bin": 14,
+          "mid": 0.967,
+          "n": 6022,
+          "conf": 0.989,
+          "acc": 0.9166
+        }
+      ],
       "pplx-27B": [
         {
           "bin": 2,
@@ -3737,6 +4606,99 @@
           "n": 6701,
           "conf": 0.9868,
           "acc": 0.8882
+        }
+      ],
+      "pplx-flash-v1.3": [
+        {
+          "bin": 2,
+          "mid": 0.167,
+          "n": 3,
+          "conf": 0.1893,
+          "acc": 0.0
+        },
+        {
+          "bin": 3,
+          "mid": 0.233,
+          "n": 27,
+          "conf": 0.242,
+          "acc": 0.4074
+        },
+        {
+          "bin": 4,
+          "mid": 0.3,
+          "n": 109,
+          "conf": 0.3031,
+          "acc": 0.2936
+        },
+        {
+          "bin": 5,
+          "mid": 0.367,
+          "n": 186,
+          "conf": 0.3679,
+          "acc": 0.3065
+        },
+        {
+          "bin": 6,
+          "mid": 0.433,
+          "n": 295,
+          "conf": 0.4343,
+          "acc": 0.2746
+        },
+        {
+          "bin": 7,
+          "mid": 0.5,
+          "n": 408,
+          "conf": 0.5026,
+          "acc": 0.3946
+        },
+        {
+          "bin": 8,
+          "mid": 0.567,
+          "n": 515,
+          "conf": 0.5652,
+          "acc": 0.4524
+        },
+        {
+          "bin": 9,
+          "mid": 0.633,
+          "n": 580,
+          "conf": 0.6334,
+          "acc": 0.469
+        },
+        {
+          "bin": 10,
+          "mid": 0.7,
+          "n": 549,
+          "conf": 0.7,
+          "acc": 0.5027
+        },
+        {
+          "bin": 11,
+          "mid": 0.767,
+          "n": 616,
+          "conf": 0.7681,
+          "acc": 0.5503
+        },
+        {
+          "bin": 12,
+          "mid": 0.833,
+          "n": 828,
+          "conf": 0.835,
+          "acc": 0.6377
+        },
+        {
+          "bin": 13,
+          "mid": 0.9,
+          "n": 1416,
+          "conf": 0.9036,
+          "acc": 0.7316
+        },
+        {
+          "bin": 14,
+          "mid": 0.967,
+          "n": 7570,
+          "conf": 0.9848,
+          "acc": 0.9173
         }
       ]
     },
@@ -4220,6 +5182,99 @@
           "acc": 0.9146
         }
       ],
+      "elephant-1": [
+        {
+          "bin": 2,
+          "mid": 0.167,
+          "n": 18,
+          "conf": 0.1786,
+          "acc": 0.1111
+        },
+        {
+          "bin": 3,
+          "mid": 0.233,
+          "n": 73,
+          "conf": 0.2345,
+          "acc": 0.2192
+        },
+        {
+          "bin": 4,
+          "mid": 0.3,
+          "n": 168,
+          "conf": 0.3064,
+          "acc": 0.256
+        },
+        {
+          "bin": 5,
+          "mid": 0.367,
+          "n": 267,
+          "conf": 0.3684,
+          "acc": 0.2921
+        },
+        {
+          "bin": 6,
+          "mid": 0.433,
+          "n": 326,
+          "conf": 0.4347,
+          "acc": 0.3558
+        },
+        {
+          "bin": 7,
+          "mid": 0.5,
+          "n": 333,
+          "conf": 0.4995,
+          "acc": 0.3814
+        },
+        {
+          "bin": 8,
+          "mid": 0.567,
+          "n": 303,
+          "conf": 0.5655,
+          "acc": 0.4686
+        },
+        {
+          "bin": 9,
+          "mid": 0.633,
+          "n": 284,
+          "conf": 0.6318,
+          "acc": 0.5282
+        },
+        {
+          "bin": 10,
+          "mid": 0.7,
+          "n": 248,
+          "conf": 0.6994,
+          "acc": 0.5806
+        },
+        {
+          "bin": 11,
+          "mid": 0.767,
+          "n": 247,
+          "conf": 0.7678,
+          "acc": 0.7166
+        },
+        {
+          "bin": 12,
+          "mid": 0.833,
+          "n": 263,
+          "conf": 0.8344,
+          "acc": 0.7186
+        },
+        {
+          "bin": 13,
+          "mid": 0.9,
+          "n": 367,
+          "conf": 0.9033,
+          "acc": 0.8065
+        },
+        {
+          "bin": 14,
+          "mid": 0.967,
+          "n": 1456,
+          "conf": 0.9843,
+          "acc": 0.9038
+        }
+      ],
       "pplx-27B": [
         {
           "bin": 2,
@@ -4411,6 +5466,99 @@
           "n": 1744,
           "conf": 0.9809,
           "acc": 0.8056
+        }
+      ],
+      "pplx-flash-v1.3": [
+        {
+          "bin": 2,
+          "mid": 0.167,
+          "n": 17,
+          "conf": 0.176,
+          "acc": 0.1176
+        },
+        {
+          "bin": 3,
+          "mid": 0.233,
+          "n": 72,
+          "conf": 0.2365,
+          "acc": 0.1667
+        },
+        {
+          "bin": 4,
+          "mid": 0.3,
+          "n": 102,
+          "conf": 0.3052,
+          "acc": 0.2353
+        },
+        {
+          "bin": 5,
+          "mid": 0.367,
+          "n": 179,
+          "conf": 0.3686,
+          "acc": 0.1955
+        },
+        {
+          "bin": 6,
+          "mid": 0.433,
+          "n": 256,
+          "conf": 0.4335,
+          "acc": 0.2617
+        },
+        {
+          "bin": 7,
+          "mid": 0.5,
+          "n": 357,
+          "conf": 0.5,
+          "acc": 0.3053
+        },
+        {
+          "bin": 8,
+          "mid": 0.567,
+          "n": 302,
+          "conf": 0.5679,
+          "acc": 0.4073
+        },
+        {
+          "bin": 9,
+          "mid": 0.633,
+          "n": 294,
+          "conf": 0.6332,
+          "acc": 0.3435
+        },
+        {
+          "bin": 10,
+          "mid": 0.7,
+          "n": 240,
+          "conf": 0.7009,
+          "acc": 0.4167
+        },
+        {
+          "bin": 11,
+          "mid": 0.767,
+          "n": 272,
+          "conf": 0.7688,
+          "acc": 0.4265
+        },
+        {
+          "bin": 12,
+          "mid": 0.833,
+          "n": 348,
+          "conf": 0.8331,
+          "acc": 0.4885
+        },
+        {
+          "bin": 13,
+          "mid": 0.9,
+          "n": 447,
+          "conf": 0.903,
+          "acc": 0.6622
+        },
+        {
+          "bin": 14,
+          "mid": 0.967,
+          "n": 1467,
+          "conf": 0.977,
+          "acc": 0.8725
         }
       ]
     }
@@ -4687,6 +5835,74 @@
           "accuracy": 0.6301,
           "error": 0.3699,
           "min_conf": 0.219
+        }
+      ],
+      "elephant-1": [
+        {
+          "coverage": 0.1002,
+          "accuracy": 0.9531,
+          "error": 0.0469,
+          "min_conf": 0.985
+        },
+        {
+          "coverage": 0.2001,
+          "accuracy": 0.8884,
+          "error": 0.1116,
+          "min_conf": 0.9352
+        },
+        {
+          "coverage": 0.3,
+          "accuracy": 0.8597,
+          "error": 0.1403,
+          "min_conf": 0.862
+        },
+        {
+          "coverage": 0.4002,
+          "accuracy": 0.842,
+          "error": 0.158,
+          "min_conf": 0.7678
+        },
+        {
+          "coverage": 0.5001,
+          "accuracy": 0.8044,
+          "error": 0.1956,
+          "min_conf": 0.6721
+        },
+        {
+          "coverage": 0.6,
+          "accuracy": 0.7806,
+          "error": 0.2194,
+          "min_conf": 0.5724
+        },
+        {
+          "coverage": 0.7002,
+          "accuracy": 0.7465,
+          "error": 0.2535,
+          "min_conf": 0.5005
+        },
+        {
+          "coverage": 0.8001,
+          "accuracy": 0.7126,
+          "error": 0.2874,
+          "min_conf": 0.4418
+        },
+        {
+          "coverage": 0.9001,
+          "accuracy": 0.6839,
+          "error": 0.3161,
+          "min_conf": 0.3825
+        },
+        {
+          "coverage": 0.9502,
+          "accuracy": 0.6709,
+          "error": 0.3291,
+          "min_conf": 0.3436
+        },
+        {
+          "coverage": 1.0,
+          "accuracy": 0.6558,
+          "error": 0.3442,
+          "min_conf": 0.2258
         }
       ],
       "pplx-27B": [
@@ -5099,6 +6315,74 @@
           "min_conf": 0.1713
         }
       ],
+      "elephant-1": [
+        {
+          "coverage": 0.1001,
+          "accuracy": 0.9969,
+          "error": 0.0031,
+          "min_conf": 0.9988
+        },
+        {
+          "coverage": 0.2,
+          "accuracy": 0.9939,
+          "error": 0.0061,
+          "min_conf": 0.9977
+        },
+        {
+          "coverage": 0.3,
+          "accuracy": 0.9855,
+          "error": 0.0145,
+          "min_conf": 0.993
+        },
+        {
+          "coverage": 0.4,
+          "accuracy": 0.9517,
+          "error": 0.0483,
+          "min_conf": 0.9691
+        },
+        {
+          "coverage": 0.5,
+          "accuracy": 0.8904,
+          "error": 0.1096,
+          "min_conf": 0.9046
+        },
+        {
+          "coverage": 0.6001,
+          "accuracy": 0.8429,
+          "error": 0.1571,
+          "min_conf": 0.8176
+        },
+        {
+          "coverage": 0.7,
+          "accuracy": 0.8034,
+          "error": 0.1966,
+          "min_conf": 0.721
+        },
+        {
+          "coverage": 0.8,
+          "accuracy": 0.7707,
+          "error": 0.2293,
+          "min_conf": 0.622
+        },
+        {
+          "coverage": 0.9,
+          "accuracy": 0.7397,
+          "error": 0.2603,
+          "min_conf": 0.5325
+        },
+        {
+          "coverage": 0.95,
+          "accuracy": 0.7236,
+          "error": 0.2764,
+          "min_conf": 0.4679
+        },
+        {
+          "coverage": 1.0,
+          "accuracy": 0.7012,
+          "error": 0.2988,
+          "min_conf": 0.1974
+        }
+      ],
       "pplx-27B": [
         {
           "coverage": 0.1001,
@@ -5509,6 +6793,74 @@
           "min_conf": 0.1362
         }
       ],
+      "elephant-1": [
+        {
+          "coverage": 0.1002,
+          "accuracy": 0.945,
+          "error": 0.055,
+          "min_conf": 0.9975
+        },
+        {
+          "coverage": 0.2001,
+          "accuracy": 0.9357,
+          "error": 0.0643,
+          "min_conf": 0.9878
+        },
+        {
+          "coverage": 0.3,
+          "accuracy": 0.9188,
+          "error": 0.0812,
+          "min_conf": 0.9537
+        },
+        {
+          "coverage": 0.4002,
+          "accuracy": 0.8886,
+          "error": 0.1114,
+          "min_conf": 0.8844
+        },
+        {
+          "coverage": 0.5001,
+          "accuracy": 0.8576,
+          "error": 0.1424,
+          "min_conf": 0.7759
+        },
+        {
+          "coverage": 0.6,
+          "accuracy": 0.8185,
+          "error": 0.1815,
+          "min_conf": 0.6592
+        },
+        {
+          "coverage": 0.7002,
+          "accuracy": 0.7753,
+          "error": 0.2247,
+          "min_conf": 0.5591
+        },
+        {
+          "coverage": 0.8001,
+          "accuracy": 0.7264,
+          "error": 0.2736,
+          "min_conf": 0.4708
+        },
+        {
+          "coverage": 0.9001,
+          "accuracy": 0.6845,
+          "error": 0.3155,
+          "min_conf": 0.3799
+        },
+        {
+          "coverage": 0.9501,
+          "accuracy": 0.6632,
+          "error": 0.3368,
+          "min_conf": 0.3221
+        },
+        {
+          "coverage": 1.0,
+          "accuracy": 0.6423,
+          "error": 0.3577,
+          "min_conf": 0.1351
+        }
+      ],
       "pplx-27B": [
         {
           "coverage": 0.1002,
@@ -5668,6 +7020,10 @@
             "accuracy": 0.7259,
             "brier": 0.3995
           },
+          "elephant-1": {
+            "accuracy": 0.7751,
+            "brier": 0.3481
+          },
           "pplx-27B": {
             "accuracy": 0.75,
             "brier": 0.3664
@@ -5696,6 +7052,10 @@
           "d3-flash": {
             "accuracy": 0.6044,
             "brier": 0.5071
+          },
+          "elephant-1": {
+            "accuracy": 0.6598,
+            "brier": 0.4654
           },
           "pplx-27B": {
             "accuracy": 0.659,
@@ -5726,6 +7086,10 @@
             "accuracy": 0.6012,
             "brier": 0.5042
           },
+          "elephant-1": {
+            "accuracy": 0.5998,
+            "brier": 0.5179
+          },
           "pplx-27B": {
             "accuracy": 0.646,
             "brier": 0.4587
@@ -5752,6 +7116,10 @@
           "d3-flash": {
             "accuracy": 0.6757,
             "brier": 0.489
+          },
+          "elephant-1": {
+            "accuracy": 0.6757,
+            "brier": 0.4527
           },
           "pplx-27B": {
             "accuracy": 0.7297,
@@ -5782,6 +7150,10 @@
             "accuracy": 0.8526,
             "brier": 0.2145
           },
+          "elephant-1": {
+            "accuracy": 0.7776,
+            "brier": 0.3044
+          },
           "pplx-27B": {
             "accuracy": 0.899,
             "brier": 0.1534
@@ -5810,6 +7182,10 @@
           "d3-flash": {
             "accuracy": 0.3963,
             "brier": 0.9107
+          },
+          "elephant-1": {
+            "accuracy": 0.5276,
+            "brier": 0.7299
           },
           "pplx-27B": {
             "accuracy": 0.5774,
@@ -5840,6 +7216,10 @@
             "accuracy": 0.4298,
             "brier": 0.7676
           },
+          "elephant-1": {
+            "accuracy": 0.4967,
+            "brier": 0.7115
+          },
           "pplx-27B": {
             "accuracy": 0.5743,
             "brier": 0.5927
@@ -5866,6 +7246,10 @@
           "d3-flash": {
             "accuracy": 0.684,
             "brier": 0.4472
+          },
+          "elephant-1": {
+            "accuracy": 0.6934,
+            "brier": 0.4708
           },
           "pplx-27B": {
             "accuracy": 0.6934,
@@ -5896,6 +7280,10 @@
             "accuracy": 0.8475,
             "brier": 0.2155
           },
+          "elephant-1": {
+            "accuracy": 0.8814,
+            "brier": 0.1651
+          },
           "pplx-27B": {
             "accuracy": 0.9322,
             "brier": 0.1103
@@ -5925,6 +7313,10 @@
             "accuracy": 0.64,
             "brier": 0.4636
           },
+          "elephant-1": {
+            "accuracy": 0.6365,
+            "brier": 0.4716
+          },
           "pplx-27B": {
             "accuracy": 0.6815,
             "brier": 0.4316
@@ -5953,6 +7345,10 @@
           "d3-flash": {
             "accuracy": 0.4855,
             "brier": 0.6797
+          },
+          "elephant-1": {
+            "accuracy": 0.6049,
+            "brier": 0.5347
           },
           "pplx-27B": {
             "accuracy": 0.5696,

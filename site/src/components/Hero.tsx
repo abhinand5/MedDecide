@@ -148,7 +148,7 @@ export function Hero() {
             icon={<Trophy size={16} />}
             label="5-Set Macro · 9B"
             value={fmt(o9?.five_set_macro)}
-            sub={`#${macroRank} of ${totalModels} overall (${macroRankedCount} full-suite); #${freshRank.rank} on Fresh Tier-2 (${fmt(fresh9)}) & best ≤10B on Exams & Panel.`}
+            sub={`#${macroRank} of ${totalModels} overall (${macroRankedCount} full-suite); #${freshRank.rank} on Fresh Tier-2 (${fmt(fresh9)}) & top-3 on Exams & Panel.`}
           />
           <Kpi
             icon={<FileText size={16} />}
@@ -190,7 +190,7 @@ export function Hero() {
                 <span className="badge bg-accent/10 text-accent">Flagship · Non-generative</span>
               </div>
               <p className="mt-1.5 text-[13px] leading-snug text-muted">
-                8.39B · 17.3 GB VRAM · #1 overall (0.7801), best ≤10B across Medical Exams, External Panel, Fresh Tier-2 &amp; EHR/Docs. Native{' '}
+                8.39B · 17.3 GB VRAM · #1 overall (0.7801), #1 on Fresh Tier-2 &amp; EHR/Docs, top-3 on Medical Exams &amp; External Panel (2.2× faster than elephant-1). Native{' '}
                 <code className="num text-ink">vllm-sr</code> serving; no <code className="num text-ink">lm_head</code>.
               </p>
             </div>
@@ -205,8 +205,8 @@ export function Hero() {
                 <span className="badge bg-subtle text-ink">Compact · 9.6 GB VRAM</span>
               </div>
               <p className="mt-1.5 text-[13px] leading-snug text-muted">
-                4.55B · 26.5 ms/item · #3 overall (0.7530, within 0.7 pts of 27B at 5.5× less VRAM). Beats 27B on Fresh Tier-2 &amp; EHR/Docs and
-                leads ≤4B across all five headline sets.
+                4.55B · 26.5 ms/item · #3 overall (0.7530, beating 8.95B elephant-1 at half the VRAM and within 0.7 pts of 27B). Beats 27B on Fresh Tier-2 &amp; EHR/Docs and
+                dominates MedDecider-4B on all five headline sets.
               </p>
             </div>
             <a href={links.hf_osler_4b} target="_blank" rel="noreferrer" className="shrink-0 font-mono text-[11.5px] text-accent hover:underline">

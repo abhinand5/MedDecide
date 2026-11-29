@@ -18,7 +18,9 @@ const MAP: Record<string, string> = {
   'Osler-4B': C.o4,
   'Osler-4B (raw)': C.o4,
   'd3-flash': C.base,
+  'elephant-1': '#0d9488',
   'pplx-flash': 'rgb(var(--c-pf))',
+  'pplx-flash-v1.3': '#d97706',
   'pplx-27B': C.p27,
   'MedDecider-9B': 'rgb(var(--c-md))',
 };

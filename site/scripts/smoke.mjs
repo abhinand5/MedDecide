@@ -51,7 +51,7 @@ try {
   // Derived annotation strings (computed from leaderboard.json, never typed in).
   check('Pareto macro annotations', h(Pareto, { initialMode: 'macro' }), ['+6.7 pts', '+5.2 pts', '0.780 · 17.3 GB', '0.753 · 9.6 GB', '0.760 · 52.9 GB', '← smaller / faster']);
   check('Pareto tradeoff annotations', h(Pareto, { initialMode: 'tradeoff' }), ['+15.5 pts', '+14.2 pts', 'Include partial-coverage models']);
-  check('Pareto general toggle', h(Pareto, { initialMode: 'general' }), ['Include partial 2-set models', '(4 hidden)']);
+  check('Pareto general models', h(Pareto, { initialMode: 'general' }), ['Osler-9B', 'elephant-1', 'pplx-27B', 'pplx-flash-v1.3', 'd1-2B']);
   for (const view of ['all', 'full', 'public'])
     for (const metric of ['accuracy', 'brier', 'ece', 'latency'])
       for (const size of ['all', 'le10', 'le4'])
