@@ -23,7 +23,7 @@ const check = (name, el, mustContain = []) => {
 try {
   const App = (await server.ssrLoadModule('/src/App.tsx')).default;
   const { Leaderboard } = await server.ssrLoadModule('/src/components/Leaderboard.tsx');
-  const { Pareto } = await server.ssrLoadModule('/src/components/Pareto.tsx');
+  const { Pareto, __paretoTest } = await server.ssrLoadModule('/src/components/Pareto.tsx');
   const { Analytics, __test } = await server.ssrLoadModule('/src/components/Analytics.tsx');
   const { Explorer } = await server.ssrLoadModule('/src/components/Explorer.tsx');
   const { data } = await server.ssrLoadModule('/src/lib/data.ts');
@@ -32,7 +32,26 @@ try {
   check('App leaderboard', h(App, { mode: 'leaderboard' }), ['Full site', 'Pareto', 'Leaderboard', 'Submit']);
   for (const mode of ['macro', 'general', 'tradeoff'])
     for (const size of ['all', 'le10', 'le4'])
-      check(`Pareto ${mode}/${size}`, h(Pareto, { initialMode: mode, initialSize: size }));
+      for (const partial of mode === 'macro' ? [false] : [false, true]) {
+        const tag = `Pareto ${mode}/${size}${partial ? '/partial' : ''}`;
+        check(tag, h(Pareto, { initialMode: mode, initialSize: size, initialPartial: partial }));
+        // Geometry: no label may touch a marker, line, arrow, badge, leader or another label.
+        const L = __paretoTest.computeLayout(mode, size, partial);
+        const hits = __paretoTest.layoutCollisions(L);
+        const finite = (v) =>
+          typeof v === 'number' ? Number.isFinite(v) : Array.isArray(v) ? v.every(finite) : v && typeof v === 'object' && !v.id ? Object.values(v).every(finite) : true;
+        const nan =
+          ![L.points.map((p) => [p.x, p.y, p.r]), L.labels.map((l) => l.box), L.arrows.map((a) => [a.a, a.b, a.c, a.badge]), L.xDomain, L.yDomain].every(finite) ||
+          /NaN/.test(L.frontLine + L.area);
+        if (hits.length || nan) {
+          failures++;
+          console.error(`FAIL ${tag} layout: ${nan ? 'NaN geometry; ' : ''}${hits.join('; ')}`);
+        } else console.log(`ok   ${tag} layout (${L.labels.length} labels, ${L.arrows.length} arrows, 0 collisions)`);
+      }
+  // Derived annotation strings (computed from leaderboard.json, never typed in).
+  check('Pareto macro annotations', h(Pareto, { initialMode: 'macro' }), ['+6.7 pts', '+5.2 pts', '0.780 · 17.3 GB', '0.753 · 9.6 GB', '0.760 · 52.9 GB', '← smaller / faster']);
+  check('Pareto tradeoff annotations', h(Pareto, { initialMode: 'tradeoff' }), ['+15.5 pts', '+14.2 pts', 'Include partial-coverage models']);
+  check('Pareto general toggle', h(Pareto, { initialMode: 'general' }), ['Include partial 2-set models', '(4 hidden)']);
   for (const view of ['all', 'full', 'public'])
     for (const metric of ['accuracy', 'brier', 'ece', 'latency'])
       for (const size of ['all', 'le10', 'le4'])
