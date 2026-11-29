@@ -85,14 +85,14 @@ function QuestionCard({ q, idx }: { q: ExampleQuestion; idx: number }) {
 
 export function Explorer({ initialId }: { initialId?: string }) {
   const examples = data.clinical_examples;
-  const [sel, setSel] = useState(initialId ?? examples[0]?.id ?? '');
+  const [sel, setSel] = useState(initialId ?? examples[1]?.id ?? examples[0]?.id ?? '');
   const ex = examples.find((e) => e.id === sel) ?? examples[0];
   if (!ex) return null;
 
   return (
     <section id="examples" className="section py-20">
       <SectionHeader
-        eyebrow="02 · System One explorer"
+        eyebrow="System One explorer"
         title={
           <>
             One prefill pass. <span className="italic text-muted">A probability for every option.</span>
@@ -101,7 +101,7 @@ export function Explorer({ initialId }: { initialId?: string }) {
         lede={
           <>
             Each question is typed — <code className="num text-ink">noul</code> returns p(yes), <code className="num text-ink">choice</code>{' '}
-            returns a distribution over the offered options. Bars show the calibrated outputs of both released checkpoints.
+            returns a distribution over the offered options. Bars show calibrated outputs from both released checkpoints.
           </>
         }
       />
@@ -138,8 +138,8 @@ export function Explorer({ initialId }: { initialId?: string }) {
           <div className="flex items-start gap-2 pt-6 text-[12px] leading-snug text-muted">
             <Info size={13} className="mt-0.5 shrink-0" />
             <span>
-              Synthetic vignette written for illustration — not a benchmark item. Outputs measured from the standalone merged checkpoints, one
-              question per call, built-in dev calibration.
+              Synthetic clinical vignette written for illustration (not a benchmark item). Calibrated outputs measured live from the standalone
+              merged checkpoints.
             </span>
           </div>
         </div>

@@ -8,7 +8,7 @@ import { GithubIcon, HfIcon } from './Icons';
 // ---------------------------------------------------------------- Quickstart
 const SNIP_9B = `from transformers import AutoModel
 
-# Standalone merged weights: no meddecide library needed.
+# Standalone merged weights — runs with plain transformers
 model = AutoModel.from_pretrained("abhinand/Osler-9B", trust_remote_code=True)
 
 result = model.system_one(
@@ -81,7 +81,7 @@ export function Quickstart() {
   return (
     <section id="quickstart" className="section py-20">
       <SectionHeader
-        eyebrow="06 · Quickstart"
+        eyebrow="Quickstart"
         title={
           <>
             Three lines to a calibrated <span className="italic text-muted">decision.</span>
@@ -126,7 +126,7 @@ export function Submit() {
   return (
     <section id="submit" className="section py-20">
       <SectionHeader
-        eyebrow="07 · Submit & request evaluation"
+        eyebrow="Submit & request evaluation"
         title={
           <>
             Put your model <span className="italic text-muted">on the board.</span>
@@ -140,10 +140,8 @@ export function Submit() {
             <h3 className="text-[17px] font-semibold text-ink">Submit a Public Tier score (PR)</h3>
           </div>
           <p className="mb-4 text-[13.5px] leading-relaxed text-muted">
-            Run your model on <code className="num">confirm_general</code> ({cg?.n_items.toLocaleString()} public-domain items). Any open or
-            closed model is eligible. Verify the per-item probabilities, then open a pull request that adds{' '}
-            <code className="num">site/submissions/&lt;org&gt;__&lt;model&gt;.json</code> and links your{' '}
-            <code className="num">predictions.jsonl</code> trace.
+            Run any open or closed model on Fresh Tier-2 (<code className="num">confirm_general</code>, {cg?.n_items.toLocaleString()} public-domain
+            items). Verify per-item probabilities and open a PR adding your JSON under <code className="num">site/submissions/</code>.
           </p>
           <CodeBlock code={SUBMIT_CMD} lang="bash" />
           <div className="mt-5 flex flex-wrap gap-2">
@@ -162,9 +160,8 @@ export function Submit() {
             <h3 className="text-[17px] font-semibold text-ink">Request a Private EHR evaluation (issue)</h3>
           </div>
           <p className="mb-4 text-[13.5px] leading-relaxed text-muted">
-            The EHR & Clinical Documentation suite (<code className="num">mimic_suite</code> + <code className="num">mr_verdict</code>) is
-            built on credentialed PhysioNet data and is never published. The maintainers score requested models locally and publish only aggregate
-            numbers.
+            Clinical Docs and MIMIC EHR are built on credentialed PhysioNet data and are never published. Open an issue with your Hugging Face repo,
+            revision, and license — we score it locally and publish only aggregate accuracy, Brier, ECE, and 95% CIs.
           </p>
           <div className="mb-5 rounded-xl border border-warn/30 bg-warn/[0.06] p-4">
             <div className="mb-2 flex items-center gap-2 text-[13px] font-semibold text-warn">
@@ -174,31 +171,19 @@ export function Submit() {
               <li className="flex gap-2">
                 <span className="text-accent">✓</span>
                 <span>
-                  <strong className="font-semibold">Open-weight models</strong> run locally, on PhysioNet-authorised hardware. No MIMIC text ever
-                  leaves that machine.
+                  <strong className="font-semibold">Open-weight models</strong> run locally on PhysioNet-authorised hardware; no MIMIC text ever
+                  leaves the machine.
                 </span>
               </li>
               <li className="flex gap-2">
                 <span className="text-bad">✕</span>
                 <span>
-                  <strong className="font-semibold">Closed / hosted APIs</strong> can enter the Public Tier only. Sending MIMIC text to a
-                  third-party API breaks the DUA.
+                  <strong className="font-semibold">Closed / hosted APIs</strong> are Public Tier only (sending MIMIC text to third-party APIs
+                  violates the DUA).
                 </span>
               </li>
             </ul>
           </div>
-          <ol className="mb-5 space-y-2 text-[13px] leading-relaxed text-muted">
-            {[
-              'Open the issue with your Hugging Face repo, revision and licence.',
-              'The maintainers run the frozen private sets locally on PhysioNet-authorised hardware.',
-              'Only aggregate accuracy, Brier, ECE and 95% CIs are added to this board.',
-            ].map((t, i) => (
-              <li key={i} className="flex gap-3">
-                <span className="num grid h-5 w-5 shrink-0 place-items-center rounded-full border border-line text-[10.5px] text-ink">{i + 1}</span>
-                <span>{t}</span>
-              </li>
-            ))}
-          </ol>
           <div className="mt-auto">
             <a href={links.private_eval_issue} target="_blank" rel="noreferrer" className="btn-primary">
               <MessageSquarePlus size={15} /> Request Private Eval
@@ -219,7 +204,7 @@ const BIBTEX = `@misc{abhinand2026osler,
   url    = {https://github.com/abhinand5/MedDecide}
 }`;
 
-export function Footer({ generated }: { generated: string }) {
+export function Footer() {
   const cols: { h: string; items: [string, string][] }[] = [
     {
       h: 'Models',
@@ -251,11 +236,10 @@ export function Footer({ generated }: { generated: string }) {
       <section id="citation" className="section py-16">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
           <div>
-            <div className="eyebrow mb-3">08 · Citation</div>
+            <div className="eyebrow mb-3">Citation</div>
             <h2 className="h-display text-[2.2rem] leading-tight">Cite Osler</h2>
             <p className="mt-3 text-[14px] leading-relaxed text-muted">
-              If you use Osler or MedDecide-Bench, please cite the technical report. The weights, the benchmark (public-source items only) and
-              the code are open; the training data stays private.
+              Weights, public-tier benchmark, and code are open under Apache-2.0; training data stays private.
             </p>
           </div>
           <CodeBlock code={BIBTEX} lang="bibtex" />
@@ -294,7 +278,7 @@ export function Footer({ generated }: { generated: string }) {
       </div>
       <div className="section flex flex-col gap-2 border-t border-line py-6 text-[11.5px] text-muted sm:flex-row sm:justify-between">
         <span>© 2026 Abhinand · Apache-2.0</span>
-        <span className="num">data generated {generated}</span>
+        <span>Weights, public benchmark &amp; code open · Training data stays private</span>
       </div>
     </footer>
   );

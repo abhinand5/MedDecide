@@ -6,6 +6,7 @@ import {
   coverageOf,
   fmt,
   frontier2d,
+  links,
   models,
   sizeOk,
   type Model,
@@ -156,19 +157,13 @@ export function Pareto({ initialSize = 'all' }: { initialSize?: Size }) {
   return (
     <section id="pareto" className="section py-20">
       <SectionHeader
-        eyebrow="03 · Pareto frontier"
+        eyebrow="Pareto frontier"
         title={
           <>
-            General medical QA <span className="italic text-muted">vs.</span> EHR & clinical documentation
+            General medical QA <span className="italic text-muted">vs.</span> EHR &amp; clinical documentation
           </>
         }
-        lede={
-          <>
-            X = mean accuracy over <code className="num">confirm_general</code>, <code className="num">knowledge</code>,{' '}
-            <code className="num">panel</code>. Y = mean over <code className="num">mr_verdict</code>, <code className="num">mimic_suite</code>.
-            Bubble area tracks parameter count; arrows show each Osler model's jump from its zero-shot base.
-          </>
-        }
+        lede="X = mean accuracy over Fresh Tier-2, Medical Exams, and External Panel. Y = mean over Clinical Docs and MIMIC EHR. Bubble area tracks parameter count; arrows show each Osler model's gain over its zero-shot base."
         right={
           <Pills
             label="Size filter"
@@ -353,9 +348,14 @@ export function Pareto({ initialSize = 'all' }: { initialSize?: Size }) {
             <svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="none" stroke={C.muted} strokeDasharray="3 2" strokeWidth="1.5" /></svg>
             Hollow = partial coverage (excluded from frontier)
           </span>
-          <span className="ml-auto flex items-center gap-1 text-[11px]">
-            Source <code className="num">loops/osler_rc0/PARETO.md</code> <ArrowUpRight size={12} />
-          </span>
+          <a
+            href={`${links.github}/blob/main/docs/leaderboard.md`}
+            target="_blank"
+            rel="noreferrer"
+            className="ml-auto inline-flex items-center gap-1 text-[11px] text-muted transition hover:text-accent"
+          >
+            Full benchmark report <ArrowUpRight size={12} />
+          </a>
         </div>
       </div>
     </section>

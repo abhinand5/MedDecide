@@ -28,8 +28,8 @@ try {
   const { Explorer } = await server.ssrLoadModule('/src/components/Explorer.tsx');
   const { data } = await server.ssrLoadModule('/src/lib/data.ts');
 
-  check('App full', h(App, { mode: 'full' }), ['0.7801', '33.7 ms / 17.3 GB', '0.0229', 'CLEAR', '2.7×', '3.1×']);
-  check('App leaderboard', h(App, { mode: 'leaderboard' }), ['Full site', 'Pareto']);
+  check('App full', h(App, { mode: 'full' }), ['0.7801', '33.7 ms / 17.3 GB', '0.0229', '0.8375', '+9.6', '2.7×', '3.1×']);
+  check('App leaderboard', h(App, { mode: 'leaderboard' }), ['Full site', 'Pareto', 'Leaderboard', 'Submit']);
   for (const size of ['all', 'le10', 'le4']) check(`Pareto ${size}`, h(Pareto, { initialSize: size }));
   for (const view of ['all', 'full', 'public'])
     for (const metric of ['accuracy', 'brier', 'ece', 'latency'])
@@ -43,7 +43,7 @@ try {
   for (const e of data.clinical_examples) check(`Explorer ${e.id}`, h(Explorer, { initialId: e.id }), ['expected']);
   check('Selective mr_verdict callouts', h(__test.Selective, { initialSet: 'mr_verdict' }), ['98.2%', '99.8%']);
   check('Selective mimic callouts', h(__test.Selective, { initialSet: 'mimic_suite' }), ['90.3%']);
-  check('Privacy numbers', h(Analytics, { initialTab: 'privacy' }), ['+0.0468', '+0.0248', '0/300', 'lm_head']);
+  check('Privacy numbers', h(Analytics, { initialTab: 'privacy' }), ['CLEAR', '+0.0468', '+0.0248', '0/300', 'lm_head']);
 } finally {
   await server.close();
 }
