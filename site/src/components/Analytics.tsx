@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useId, useState, type ReactNode } from 'react';
 import { Activity, AlertTriangle, Layers, Lock, ShieldCheck, ShieldOff } from 'lucide-react';
 import { SET_LABEL, VERBATIM_PROBE_4B, data, fmt, getModel, metric, pct, type SetId } from '../lib/data';
 import { C, seriesColor } from '../lib/colors';
@@ -124,6 +124,7 @@ function Selective({ initialSet = 'mr_verdict' }: { initialSet?: SetId }) {
   const series = ids.map((id) => ({
     id,
     color: seriesColor(id),
+    fill: id === 'Osler-9B',
     points: (per[id] ?? []).map((p) => ({
       x: p.coverage,
       y: p.accuracy,
@@ -159,9 +160,22 @@ function Selective({ initialSet = 'mr_verdict' }: { initialSet?: SetId }) {
             [o50, o80].map(
               (p, i) =>
                 p && (
-                  <g key={i}>
-                    <line x1={sx(p.coverage)} x2={sx(p.coverage)} y1={sy(p.accuracy)} y2={sy(yMin)} stroke={C.o9} strokeOpacity={0.35} strokeDasharray="2 3" />
-                    <circle cx={sx(p.coverage)} cy={sy(p.accuracy)} r={7} fill="none" stroke={C.o9} strokeWidth={1.4} />
+                  <g key={i} pointerEvents="none">
+                    <line x1={sx(p.coverage)} x2={sx(p.coverage)} y1={sy(p.accuracy) + 8} y2={sy(yMin)} stroke={C.o9} strokeOpacity={0.4} strokeDasharray="2 3" />
+                    <circle cx={sx(p.coverage)} cy={sy(p.accuracy)} r={7.5} fill={C.o9} fillOpacity={0.08} stroke={C.o9} strokeWidth={1.3} />
+                    <text
+                      x={sx(p.coverage)}
+                      y={sy(p.accuracy) + 22}
+                      textAnchor="middle"
+                      className="font-mono text-[10px] font-semibold"
+                      fill={C.o9}
+                      stroke={C.card}
+                      strokeWidth={4}
+                      strokeLinejoin="round"
+                      paintOrder="stroke"
+                    >
+                      {pct(p.accuracy)}
+                    </text>
                   </g>
                 ),
             )
@@ -224,6 +238,8 @@ const OPT_SETS: SetId[] = ['mr_verdict', 'panel', 'mimic_suite'];
 
 function OptionScaling({ initialSet = 'mr_verdict' }: { initialSet?: SetId }) {
   const [set, setSet] = useState<SetId>(initialSet);
+  const [hover, setHover] = useState<{ b: string; id: string } | null>(null);
+  const uid = useId().replace(/:/g, '');
   const buckets = data.option_scaling[set] ?? {};
   const present = BUCKETS.filter((b) => buckets[b]);
   const ids = Array.from(new Set(present.flatMap((b) => Object.keys(buckets[b]?.models ?? {}))));
@@ -232,12 +248,18 @@ function OptionScaling({ initialSet = 'mr_verdict' }: { initialSet?: SetId }) {
 
   const W = 1040;
   const H = 380;
-  const M = { t: 14, r: 10, b: 48, l: 44 };
+  const M = { t: 22, r: 14, b: 50, l: 48 };
   const IW = W - M.l - M.r;
   const IH = H - M.t - M.b;
   const gw = IW / present.length;
   const bw = Math.min(16, (gw - 24) / ids.length);
   const sy = (v: number) => IH - v * IH;
+  // Rounded data-end, square baseline.
+  const bar = (x: number, w: number, y: number) => {
+    const r = Math.min(3, w / 2, IH - y);
+    return `M${x},${IH} V${y + r} Q${x},${y} ${x + r},${y} H${x + w - r} Q${x + w},${y} ${x + w},${y + r} V${IH} Z`;
+  };
+  const hv = hover ? buckets[hover.b]?.models[hover.id] : undefined;
 
   return (
     <div>
@@ -245,13 +267,22 @@ function OptionScaling({ initialSet = 'mr_verdict' }: { initialSet?: SetId }) {
         <Pills size="sm" label="Eval set" value={set} onChange={setSet} options={OPT_SETS.map((s) => ({ value: s, label: SET_LABEL[s] }))} />
       </div>
       <div className="overflow-x-auto">
-      <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full min-w-[620px]" role="img" aria-label="Accuracy by number of options">
+      <div className="relative min-w-[620px]">
+      <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label="Accuracy by number of options">
+        <defs>
+          {ids.map((id, k) => (
+            <linearGradient key={id} id={`${uid}-b${k}`} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor={seriesColor(id)} stopOpacity={1} />
+              <stop offset="100%" stopColor={seriesColor(id)} stopOpacity={0.72} />
+            </linearGradient>
+          ))}
+        </defs>
         <g transform={`translate(${M.l},${M.t})`}>
           <g className="chart-axis">
             {[0, 0.25, 0.5, 0.75, 1].map((t) => (
               <g key={t}>
-                <line className="chart-grid" x1={0} x2={IW} y1={sy(t)} y2={sy(t)} strokeDasharray="2 4" />
-                <text x={-8} y={sy(t) + 3.5} textAnchor="end">
+                <line className="chart-grid" x1={0} x2={IW} y1={sy(t)} y2={sy(t)} strokeDasharray="1 4" strokeLinecap="round" />
+                <text x={-10} y={sy(t) + 3.5} textAnchor="end">
                   {Math.round(t * 100)}%
                 </text>
               </g>
@@ -260,8 +291,10 @@ function OptionScaling({ initialSet = 'mr_verdict' }: { initialSet?: SetId }) {
           {present.map((b, gi) => {
             const bucket = buckets[b]!;
             const gx = gi * gw + (gw - bw * ids.length) / 2;
+            const groupOn = hover?.b === b;
             return (
               <g key={b}>
+                <rect x={gi * gw + 6} y={0} width={gw - 12} height={IH} rx={8} fill={C.ink} fillOpacity={groupOn ? 0.03 : 0} style={{ transition: 'fill-opacity 150ms' }} />
                 {ids.map((id, i) => {
                   const v = bucket.models[id];
                   const x = gx + i * bw;
@@ -274,24 +307,71 @@ function OptionScaling({ initialSet = 'mr_verdict' }: { initialSet?: SetId }) {
                         </text>
                       </g>
                     );
+                  const on = hover?.b === b && hover.id === id;
+                  const dim = hover && !on;
+                  const y = sy(v.accuracy);
                   return (
-                    <rect key={id} x={x + 1} y={sy(v.accuracy)} width={bw - 2} height={IH - sy(v.accuracy)} rx={2} fill={seriesColor(id)} opacity={id.startsWith('Osler') ? 0.95 : 0.6}>
-                      <title>{`${id} · ${b} options · acc ${v.accuracy.toFixed(4)} · Brier ${v.brier.toFixed(4)}`}</title>
-                    </rect>
+                    <g
+                      key={id}
+                      onMouseEnter={() => setHover({ b, id })}
+                      onMouseLeave={() => setHover(null)}
+                      className="cursor-pointer"
+                      style={{ opacity: dim ? 0.45 : 1, transition: 'opacity 150ms' }}
+                    >
+                      <path d={bar(x + 1, bw - 2, y)} fill={`url(#${uid}-b${ids.indexOf(id)})`} opacity={id.startsWith('Osler') ? 1 : 0.62}>
+                        <title>{`${id} · ${b} options · acc ${v.accuracy.toFixed(4)} · Brier ${v.brier.toFixed(4)}`}</title>
+                      </path>
+                      <rect x={x} y={0} width={bw} height={IH} fill="transparent" />
+                    </g>
                   );
                 })}
-                <text x={gi * gw + gw / 2} y={IH + 18} textAnchor="middle" className="fill-ink font-mono text-[11px]">
+                {hover?.b === b && hv && (
+                  <text
+                    x={gx + ids.indexOf(hover.id) * bw + bw / 2}
+                    y={sy(hv.accuracy) - 6}
+                    textAnchor="middle"
+                    className="font-mono text-[10px] font-semibold"
+                    fill={C.ink}
+                    stroke={C.card}
+                    strokeWidth={4}
+                    strokeLinejoin="round"
+                    paintOrder="stroke"
+                    pointerEvents="none"
+                  >
+                    {pct(hv.accuracy)}
+                  </text>
+                )}
+                <text x={gi * gw + gw / 2} y={IH + 19} textAnchor="middle" className="fill-ink font-mono text-[11px]">
                   {b} options
                 </text>
-                <text x={gi * gw + gw / 2} y={IH + 32} textAnchor="middle" className="fill-muted font-mono text-[10px]">
+                <text x={gi * gw + gw / 2} y={IH + 33} textAnchor="middle" className="fill-muted font-mono text-[10px]">
                   n={bucket.n.toLocaleString()}
                 </text>
               </g>
             );
           })}
-          <line x1={0} x2={IW} y1={IH} y2={IH} stroke={C.line} />
+          <line x1={0} x2={IW} y1={IH} y2={IH} stroke={C.ink} strokeOpacity={0.25} />
         </g>
       </svg>
+      {hover && hv && (
+        <div
+          className="pointer-events-none absolute z-10 whitespace-nowrap rounded-lg border border-line bg-card/95 px-3 py-2 text-[11.5px] shadow-lg backdrop-blur"
+          style={{
+            left: `${((present.indexOf(hover.b) * gw + (gw - bw * ids.length) / 2 + ids.indexOf(hover.id) * bw + bw / 2 + M.l) / W) * 100}%`,
+            top: `${((sy(hv.accuracy) + M.t) / H) * 100}%`,
+            transform: `translate(${present.indexOf(hover.b) >= present.length - 1 ? 'calc(-100% - 14px)' : '14px'}, -50%)`,
+          }}
+        >
+          <div className="mb-1 flex items-center gap-1.5 font-medium text-ink">
+            <span className="h-2 w-2 rounded-full" style={{ background: seriesColor(hover.id) }} />
+            {hover.id} <span className="font-normal text-muted">· {hover.b} options</span>
+          </div>
+          <div className="num text-muted">
+            acc {hv.accuracy.toFixed(4)} · Brier {hv.brier.toFixed(4)}
+          </div>
+        </div>
+      )}
+      </div>
       </div>
       <div className="mt-2">
         <Legend items={ids.map((id) => ({ id, color: seriesColor(id) }))} />
