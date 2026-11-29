@@ -350,7 +350,7 @@ def export_payload(db_path: Path, submissions_dir: Path) -> dict[str, Any]:
         SELECT set_name, model, calibration_variant, bin_idx, bin_lo, bin_hi, n_items, mean_confidence, mean_accuracy
         FROM reliability_bins
         WHERE set_name IN ('panel', 'mr_verdict', 'confirm_general')
-          AND model IN ('Osler-9B-rc0', 'Osler-4B-rc0', 'd3-flash', 'pplx-flash', 'pplx-27B')
+          AND model IN ('Osler-9B-rc0', 'Osler-4B-rc0', 'd3-flash', 'elephant-1', 'pplx-flash', 'pplx-flash-v1.3', 'pplx-27B')
           AND n_items > 0
         ORDER BY set_name, model, calibration_variant, bin_idx
         """
@@ -374,7 +374,7 @@ def export_payload(db_path: Path, submissions_dir: Path) -> dict[str, Any]:
         SELECT set_name, model, actual_coverage, selective_accuracy, selective_error, min_confidence
         FROM selective_prediction
         WHERE set_name IN ('mr_verdict', 'mimic_suite', 'panel')
-          AND model IN ('Osler-9B-rc0', 'Osler-4B-rc0', 'd3-flash', 'pplx-flash', 'MedDecider-9B', 'pplx-27B')
+          AND model IN ('Osler-9B-rc0', 'Osler-4B-rc0', 'd3-flash', 'elephant-1', 'pplx-flash', 'MedDecider-9B', 'pplx-27B')
         ORDER BY set_name, model, actual_coverage
         """
     ).fetchall()
@@ -395,7 +395,7 @@ def export_payload(db_path: Path, submissions_dir: Path) -> dict[str, Any]:
         SELECT set_name, option_bucket, model, n_items, accuracy, brier
         FROM option_count_scaling
         WHERE set_name IN ('panel', 'mr_verdict', 'mimic_suite')
-          AND model IN ('Osler-9B-rc0', 'Osler-4B-rc0', 'd3-flash', 'pplx-flash', 'MedDecider-9B', 'pplx-27B')
+          AND model IN ('Osler-9B-rc0', 'Osler-4B-rc0', 'd3-flash', 'elephant-1', 'pplx-flash', 'MedDecider-9B', 'pplx-27B')
         ORDER BY set_name, option_bucket, model
         """
     ).fetchall()

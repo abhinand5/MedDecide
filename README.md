@@ -2,7 +2,7 @@
 
 **Osler-9B** and **Osler-4B** are open, Apache-2.0 **general medical & clinical decision models** that return calibrated probability distributions over 2–255 typed options (`noul` yes/no, `choice`, `score`) in a **single prefill pass** — no text generation.
 
-Across a unified **12-model, 9-frozen-set (35,769-item) benchmark**, **Osler-9B** ranks **#1 overall** on 5-set macro (`0.7801`), **#1** on fresh post-cutoff decisions (`0.9008`), **#1 best calibrated** on the 7-dataset External Panel (`ECE 0.0229`), and **top-2 / best ≤10B** on Medical Exams & External Panel — while both **Osler-9B** (`+9.6 pts`) and **Osler-4B** (`+8.6 pts` in `9.6 GB` VRAM) outperform a 27B decider on EHR notes and clinical documentation, reaching **98.2% accuracy at 80% coverage** (`99.8%` at 50%) via confidence-thresholded abstention.
+Across a unified **14-model, 9-frozen-set (35,769-item) benchmark** (all 14 models with full 5-headline-set coverage), **Osler-9B** ranks **#1 overall** on 5-set macro (`0.7801`), **#1** on fresh post-cutoff decisions (`0.9008`), **#1 best calibrated of all 14 models** on the 7-dataset External Panel (`ECE 0.0229`, 4× better than `elephant-1`), and **top-3 overall** on Medical Exams & External Panel (2.2× faster than `elephant-1`) — while both **Osler-9B** (`+9.6 pts`) and **Osler-4B** (`+8.6 pts` in `9.6 GB` VRAM) outperform a 27B decider on EHR notes and clinical documentation, reaching **98.2% accuracy at 80% coverage** (`99.8%` at 50%) via confidence-thresholded abstention.
 
 - **Project Page & Interactive Explorer:** [abhinand5.github.io/MedDecide](https://abhinand5.github.io/MedDecide)
 - **Live Leaderboard Space:** [abhinand/MedDecide-Leaderboard](https://huggingface.co/spaces/abhinand/MedDecide-Leaderboard)
@@ -20,20 +20,20 @@ Across a unified **12-model, 9-frozen-set (35,769-item) benchmark**, **Osler-9B*
 | **Osler-4B** *(compact, 9.6 GB)* | [`abhinand/Osler-4B`](https://huggingface.co/abhinand/Osler-4B) | 4.55B | 0.7530 | 0.8883 | 0.6728 | 0.5502 | 0.8269 | **26.54 ms** | **9.60 GB** |
 | *`pplx-27B` (27B ceiling)* | `perplexity-ai/pplx-decider-v1.2-27b` | 26.09B | 0.7600 | 0.8843 | **0.7823** | **0.6510** | 0.7411 | 90.96 ms | 52.92 GB |
 
-- **Osler-9B** (`vllm-sr/d3-flash` base): Flagship general medical & clinical decision model. Runs **2.7× faster** in **3.1× less VRAM** than `pplx-27B`, strictly dominates every comparable ≤10B model (`Osler-4B`, `pplx-flash`, `MedDecider-9B/4B`, `Clef-Flash`) across all five headline sets, and carries **no `lm_head`** (architecturally non-generative).
-- **Osler-4B** (`perplexity-ai/pplx-decider-flash-v1.2` base): **#3 overall of 12 models** on 5-set macro (`0.7530`, within `0.7 pts` of `pplx-27B` at **5.5× less VRAM** and **3.4× lower latency**), fits on a single 12–16 GB GPU, beats `pplx-27B` on Fresh Tier-2 and EHR & Docs, and strictly dominates `MedDecider-4B` across all five headline sets.
-- **Full 12-model × 9-set table:** [docs/leaderboard.md](docs/leaderboard.md) and the [live interactive leaderboard](https://huggingface.co/spaces/abhinand/MedDecide-Leaderboard).
+- **Osler-9B** (`vllm-sr/d3-flash` base): Flagship general medical & clinical decision model. Runs **2.7× faster** in **3.1× less VRAM** than `pplx-27B` (and **2.2× faster** than `elephant-1`, beating it by `+5.4 pts` on 5-set macro and `+15.9 pts` on EHR & Docs), strictly dominates 10 of 12 other ≤10B models across all five headline sets, and carries **no `lm_head`** (architecturally non-generative).
+- **Osler-4B** (`perplexity-ai/pplx-decider-flash-v1.2` base): **#3 overall of 14 models** on 5-set macro (`0.7530`, beating 8.95B `elephant-1` by `+2.7 pts` at half the VRAM & 2.8× faster, and within `0.7 pts` of `pplx-27B` at **5.5× less VRAM** and **3.4× lower latency**), fits on a single 12–16 GB GPU, beats `pplx-27B` on Fresh Tier-2 and EHR & Docs, and strictly dominates `MedDecider-4B`, `Qwen3.5-4B`, and `d1-2B` across all five headline sets.
+- **Full 14-model × 9-set table:** [docs/leaderboard.md](docs/leaderboard.md) and the [live interactive leaderboard](https://huggingface.co/spaces/abhinand/MedDecide-Leaderboard).
 
 ### Why Osler — Key Capabilities
 
 > **1. Both sizes on the Efficiency–Accuracy Pareto frontier**
-> On `Size / Latency / VRAM vs. 5-Set Macro` across MedDecide-Bench, **both Osler-4B** (`4.55B`, `9.6 GB`, `0.7530`) and **Osler-9B** (`8.39B`, `17.3 GB`, `0.7801`) define the frontier — with **Osler-9B strictly outperforming `pplx-27B`** (`26.09B`, `52.9 GB`, `0.7600`) at **3.1× less VRAM** and **2.7× lower latency**.
+> On `Size / Latency / VRAM vs. 5-Set Macro` across MedDecide-Bench (all 14 full-suite models), **both Osler-4B** (`4.55B`, `26.5 ms`, `9.6 GB`, `0.7530`) and **Osler-9B** (`8.39B`, `33.7 ms`, `17.3 GB`, `0.7801`) define the frontier — with **Osler-9B strictly outperforming both `elephant-1`** (`8.95B`, `75.4 ms`, `0.7261`) and **`pplx-27B`** (`26.09B`, `91.0 ms`, `52.9 GB`, `0.7600`).
 >
 > **2. Proven on independent & general medical benchmarks (not just EHR)**
-> Even with **zero EHR sets**, **Osler-9B** sits on the `Size vs. General Medical QA` Pareto frontier (`0.7419`, best ≤10B), ranks **#1 on Fresh Post-Cutoff Tier-2** (`0.9008`), **#1 of 11 on External Panel calibration** (`ECE 0.0229`, 5× better calibrated than `pplx-27B` `0.1131`), and **#1 / #2 on independent MedNLI** (`0.8917` 9B / `0.8910` 4B — both beating `pplx-27B` `0.8748`).
+> Even with **zero EHR sets**, **Osler-9B** sits on the `Size vs. General Medical QA` Pareto frontier (`0.7419` at `8.39B` / `33.7 ms`, alongside `8.95B` `elephant-1` and `26.1B` `pplx-27B`), ranks **#1 on Fresh Post-Cutoff Tier-2** (`0.9008`), **#1 / #2 of all 14 models on External Panel calibration** (`ECE 0.0229` 9B / `0.0374` 4B vs. `0.0873` `elephant-1` and `0.1131` `pplx-27B`), and **#1 / #2 on independent MedNLI** (`0.8917` 9B / `0.8910` 4B — both beating `pplx-27B` `0.8748` and `elephant-1` `0.8713`).
 >
 > **3. Messy EHR mastery, 2–255 options & calibrated abstention**
-> Both sizes beat `pplx-27B` on EHR & Clinical Docs (**`+9.6 pts`** 9B, **`+8.6 pts`** 4B), score **2–255 options natively** (no 10-option verbalizer cap), and reach **98.2% accuracy at 80% coverage (99.8% at 50%)** on Clinical Docs via a single confidence threshold.
+> Both sizes beat `pplx-27B` on EHR & Clinical Docs (**`+9.6 pts`** 9B, **`+8.6 pts`** 4B) and beat `elephant-1` by **`+15.9` / `+14.8 pts`**, score **2–255 options natively** (no 10-option verbalizer cap), and reach **98.2% accuracy at 80% coverage (99.8% at 50%)** on Clinical Docs via a single confidence threshold.
 
 ---
 
@@ -94,5 +94,5 @@ For production HTTP serving of **Osler-9B**, use **vLLM Semantic Router** (`vllm
 - `configs/` — Experiment and model configurations
 - `tests/` — Unit test suite
 - `docs/examples.md` — Real-world clinical decision examples across `noul`, `choice`, and `score`
-- `docs/leaderboard.md` — Unified 12-model × 9-frozen-set evaluation leaderboard
+- `docs/leaderboard.md` — Unified 14-model × 9-frozen-set evaluation leaderboard
 - `docs/benchmark/` — MedDecide-Bench item schema and dataset documentation

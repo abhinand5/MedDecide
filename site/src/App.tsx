@@ -1,5 +1,5 @@
 import { useTheme } from './lib/theme';
-import { links } from './lib/data';
+import { data, links } from './lib/data';
 import { Nav } from './components/Nav';
 import { Hero } from './components/Hero';
 import { Explorer } from './components/Explorer';
@@ -18,7 +18,7 @@ function CompactIntro() {
         Calibrated medical decision models, <span className="italic text-accent">measured honestly.</span>
       </h1>
       <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-muted">
-        12 models evaluated across 9 frozen sets. The public tier (Fresh Tier-2) is open for submissions; the private EHR tier is scored
+        {data.models.length} models evaluated across 9 frozen sets. The public tier (Fresh Tier-2) is open for submissions; the private EHR tier is scored
         locally under the PhysioNet DUA. Missing cells are never imputed.{' '}
         <a href={links.landing_page} className="link">
           Full project &amp; analytics →

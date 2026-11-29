@@ -313,9 +313,9 @@ export function computeLayout(mode: ParetoMode, size: Size, showPartial: boolean
   // Axes
   const xs = axisPts.map((p) => p.xVal);
   const ys = axisPts.map((p) => p.yVal);
-  const widePartial = mode === 'general' && !hidePartial;
+  const hasSub3 = isEff && xs.length > 0 && Math.min(...xs) < 3.0;
   const x0 = isEff
-    ? Math.log(widePartial ? 1.7 : 3.2)
+    ? Math.log(hasSub3 ? 1.6 : 3.2)
     : hidePartial
       ? Math.floor((Math.min(...xs) - 0.01) * 100) / 100
       : Math.floor((Math.min(...xs) - 0.02) * 50) / 50;
@@ -332,7 +332,7 @@ export function computeLayout(mode: ParetoMode, size: Size, showPartial: boolean
   const sx = (v: number) => (((isEff ? Math.log(v) : v) - x0) / (x1 - x0)) * IW;
   const sy = (v: number) => IH - ((v - y0) / (y1 - y0)) * IH;
   const xticks: number[] = isEff
-    ? widePartial
+    ? hasSub3
       ? [2, 4, 6, 9, 16, 27]
       : [4, 6, 8, 12, 18, 27]
     : (() => {
@@ -570,7 +570,7 @@ const MODE_COPY: Record<ParetoMode, { title: string; italic: string; lede: strin
   macro: {
     title: 'Efficiency vs. 5-set macro',
     italic: 'frontier',
-    lede: 'Model size (log scale, smaller is faster & cheaper) vs. 5-set macro accuracy across all 8 full-suite models. Both Osler-4B and Osler-9B sit on the frontier, and Osler-9B outperforms pplx-27B at 3.1× less VRAM.',
+    lede: 'Model size (log scale, smaller is faster & cheaper) vs. 5-set macro accuracy across all 14 full-suite models. Both Osler-4B and Osler-9B sit on the frontier, and Osler-9B outperforms both elephant-1 (+5.4 pts) and pplx-27B (+2.0 pts) at 3.1× less VRAM.',
     xLabel: '← smaller / faster · Parameters (billions, log scale)',
     yLabel: '5-Set Macro Accuracy (higher is better) →',
     frontLabel: 'Efficiency–accuracy Pareto front (upper-left is better)',
@@ -578,7 +578,7 @@ const MODE_COPY: Record<ParetoMode, { title: string; italic: string; lede: strin
   general: {
     title: 'Efficiency vs. general medical QA',
     italic: '(zero EHR)',
-    lede: 'Model size vs. mean accuracy over Fresh Tier-2, Medical Exams, and External Panel only — zero EHR or MIMIC tasks. Osler-9B still sits on the size–accuracy frontier alongside pplx-27B.',
+    lede: 'Model size vs. mean accuracy over Fresh Tier-2, Medical Exams, and External Panel only — zero EHR or MIMIC tasks. Osler-9B (8.39B, 33.7 ms) still sits on the size–accuracy frontier alongside elephant-1 (8.95B, 75.4 ms) and pplx-27B.',
     xLabel: '← smaller / faster · Parameters (billions, log scale)',
     yLabel: 'General Medical QA (mean of 3 sets) →',
     frontLabel: 'Size–accuracy Pareto front (full 3-set models)',
