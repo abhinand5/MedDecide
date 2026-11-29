@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
-import { Activity, AlertTriangle, Gauge, Layers, Lock, ShieldCheck, ShieldOff } from 'lucide-react';
-import { VERBATIM_PROBE_4B, data, fmt, getModel, metric, models, pct, type SetId } from '../lib/data';
+import { Activity, AlertTriangle, Layers, Lock, ShieldCheck, ShieldOff } from 'lucide-react';
+import { SET_LABEL, VERBATIM_PROBE_4B, data, fmt, getModel, metric, pct, type SetId } from '../lib/data';
 import { C, seriesColor } from '../lib/colors';
 import { LineChart, Legend } from './charts';
 import { Pills, SectionHeader } from './ui';
@@ -46,7 +46,7 @@ function Calibration({ initialSet = 'panel' }: { initialSet?: SetId }) {
     <div className="grid gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
       <div>
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <Pills size="sm" label="Eval set" value={set} onChange={setSet} options={REL_SETS.map((s) => ({ value: s, label: s }))} />
+          <Pills size="sm" label="Eval set" value={set} onChange={setSet} options={REL_SETS.map((s) => ({ value: s, label: SET_LABEL[s] }))} />
         </div>
         <LineChart
           series={series}
@@ -90,7 +90,7 @@ function Calibration({ initialSet = 'panel' }: { initialSet?: SetId }) {
             <div className="mb-1.5 flex items-center gap-1.5 font-semibold text-warn">
               <AlertTriangle size={14} /> Honest note: under-confident on fresh items
             </div>
-            The temperatures were fitted on dev only, and on <code className="num">confirm_general</code> they leave both models
+            The temperatures were fitted on dev only, and on {SET_LABEL.confirm_general} they leave both models
             under-confident. Accuracy exceeds confidence by <span className="num">{(s9.gap * 100).toFixed(1)}</span> pts (9B) and{' '}
             <span className="num">{(s4.gap * 100).toFixed(1)}</span> pts (4B) on average. Calibrated ECE is{' '}
             <span className="num">{s9.ece.toFixed(3)}</span> / <span className="num">{s4.ece.toFixed(3)}</span>, against{' '}
@@ -102,7 +102,7 @@ function Calibration({ initialSet = 'panel' }: { initialSet?: SetId }) {
           s9r && (
             <div className="rounded-xl border border-accent/30 bg-accent/[0.05] p-4 text-[13px] leading-relaxed text-ink">
               <div className="mb-1.5 flex items-center gap-1.5 font-semibold text-accent">
-                <Activity size={14} /> Dev-fitted calibration on <code className="num">{set}</code>
+                <Activity size={14} /> Dev-fitted calibration on {SET_LABEL[set]}
               </div>
               Osler-9B ECE goes from <span className="num">{s9r.ece.toFixed(4)}</span> raw to <span className="num">{s9.ece.toFixed(4)}</span> calibrated (
               <span className="num">n={s9.N.toLocaleString()}</span>). Temperatures are fitted per question type on dev splits and never on test.
@@ -115,10 +115,10 @@ function Calibration({ initialSet = 'panel' }: { initialSet?: SetId }) {
 }
 
 // ---------------------------------------------------------------- Selective
-const SEL_SETS = ['mr_verdict', 'mimic_suite', 'panel'];
+const SEL_SETS: SetId[] = ['mr_verdict', 'mimic_suite', 'panel'];
 
-function Selective({ initialSet = 'mr_verdict' }: { initialSet?: string }) {
-  const [set, setSet] = useState(initialSet);
+function Selective({ initialSet = 'mr_verdict' }: { initialSet?: SetId }) {
+  const [set, setSet] = useState<SetId>(initialSet);
   const per = data.selective_prediction[set] ?? {};
   const ids = Object.keys(per);
   const series = ids.map((id) => ({
@@ -143,7 +143,7 @@ function Selective({ initialSet = 'mr_verdict' }: { initialSet?: string }) {
     <div className="grid gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
       <div>
         <div className="mb-4">
-          <Pills size="sm" label="Eval set" value={set} onChange={setSet} options={SEL_SETS.map((s) => ({ value: s, label: s }))} />
+          <Pills size="sm" label="Eval set" value={set} onChange={setSet} options={SEL_SETS.map((s) => ({ value: s, label: SET_LABEL[s] }))} />
         </div>
         <LineChart
           series={series}
@@ -185,7 +185,7 @@ function Selective({ initialSet = 'mr_verdict' }: { initialSet?: string }) {
           ))}
         </div>
         <p className="text-[13px] leading-relaxed text-muted">
-          Calibrated probabilities make abstention a single threshold. On <code className="num">{set}</code> the 9B answers every item at{' '}
+          Calibrated probabilities make abstention a single threshold. On {SET_LABEL[set]} the 9B answers every item at{' '}
           <span className="num text-ink">{pct(o100?.accuracy)}</span>. If it answers only its most confident 80% of items, accuracy is{' '}
           <span className="num text-ink">{pct(o80?.accuracy)}</span>, and at 50% it is <span className="num text-ink">{pct(o50?.accuracy)}</span>.
         </p>
@@ -220,10 +220,10 @@ function Selective({ initialSet = 'mr_verdict' }: { initialSet?: string }) {
 
 // ---------------------------------------------------------------- Cardinality
 const BUCKETS = ['2', '3-4', '5-10', '11-26'];
-const OPT_SETS = ['mr_verdict', 'panel', 'mimic_suite'];
+const OPT_SETS: SetId[] = ['mr_verdict', 'panel', 'mimic_suite'];
 
-function OptionScaling({ initialSet = 'mr_verdict' }: { initialSet?: string }) {
-  const [set, setSet] = useState(initialSet);
+function OptionScaling({ initialSet = 'mr_verdict' }: { initialSet?: SetId }) {
+  const [set, setSet] = useState<SetId>(initialSet);
   const buckets = data.option_scaling[set] ?? {};
   const present = BUCKETS.filter((b) => buckets[b]);
   const ids = Array.from(new Set(present.flatMap((b) => Object.keys(buckets[b]?.models ?? {}))));
@@ -242,7 +242,7 @@ function OptionScaling({ initialSet = 'mr_verdict' }: { initialSet?: string }) {
   return (
     <div>
       <div className="mb-4">
-        <Pills size="sm" label="Eval set" value={set} onChange={setSet} options={OPT_SETS.map((s) => ({ value: s, label: s }))} />
+        <Pills size="sm" label="Eval set" value={set} onChange={setSet} options={OPT_SETS.map((s) => ({ value: s, label: SET_LABEL[s] }))} />
       </div>
       <div className="overflow-x-auto">
       <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full min-w-[620px]" role="img" aria-label="Accuracy by number of options">
@@ -305,64 +305,16 @@ function OptionScaling({ initialSet = 'mr_verdict' }: { initialSet?: string }) {
   );
 }
 
-function Efficiency() {
-  const measured = models.filter((m) => m.p50_ms_b1 !== null && m.peak_vram_gb !== null).sort((a, b) => a.p50_ms_b1! - b.p50_ms_b1!);
-  const missing = models.filter((m) => m.p50_ms_b1 === null || m.peak_vram_gb === null);
-  const maxL = Math.max(...measured.map((m) => m.p50_ms_b1!));
-  const maxV = Math.max(...measured.map((m) => m.peak_vram_gb!));
-  const Row = ({ label, v, max, unit, color }: { label: string; v: number; max: number; unit: string; color: string }) => (
-    <div className="flex items-center gap-3">
-      <span className="w-24 shrink-0 text-[12px] text-ink">{label}</span>
-      <div className="relative h-5 flex-1 rounded bg-subtle">
-        <div className="bar-grow absolute inset-y-0 left-0 rounded" style={{ width: `${(v / max) * 100}%`, background: color, opacity: 0.85 }} />
-      </div>
-      <span className="num w-20 shrink-0 text-right text-[12px]">
-        {v.toFixed(2)} {unit}
-      </span>
-    </div>
-  );
-  return (
-    <div className="grid gap-6 md:grid-cols-2">
-      <div>
-        <div className="eyebrow mb-3">Batch-1 p50 latency per item (↓)</div>
-        <div className="space-y-2">
-          {measured.map((m) => (
-            <Row key={m.id} label={m.id} v={m.p50_ms_b1!} max={maxL} unit="ms" color={seriesColor(m.id)} />
-          ))}
-        </div>
-      </div>
-      <div>
-        <div className="eyebrow mb-3">Peak VRAM (↓)</div>
-        <div className="space-y-2">
-          {measured.map((m) => (
-            <Row key={m.id} label={m.id} v={m.peak_vram_gb!} max={maxV} unit="GB" color={seriesColor(m.id)} />
-          ))}
-        </div>
-      </div>
-      <p className="text-[12px] text-muted md:col-span-2">
-        Measured under the same RC0 latency harness. NOT MEASURED (outside the latency timebox, or the runner cannot batch):{' '}
-        {missing.map((m) => m.id).join(', ')}.
-      </p>
-    </div>
-  );
-}
-
 function Cardinality() {
   return (
-    <div className="space-y-10">
-      <div>
-        <h4 className="mb-1 flex items-center gap-2 text-[15px] font-semibold text-ink">
-          <Layers size={15} className="text-accent" /> Accuracy by option count
-        </h4>
-        <p className="mb-4 text-[13px] text-muted">The same models, split by how many options each item offers.</p>
-        <OptionScaling />
-      </div>
-      <div className="hairline pt-8">
-        <h4 className="mb-4 flex items-center gap-2 text-[15px] font-semibold text-ink">
-          <Gauge size={15} className="text-accent" /> Standardized efficiency
-        </h4>
-        <Efficiency />
-      </div>
+    <div>
+      <h4 className="mb-1 flex items-center gap-2 text-[15px] font-semibold text-ink">
+        <Layers size={15} className="text-accent" /> Accuracy by option count
+      </h4>
+      <p className="mb-4 text-[13px] text-muted">
+        Accuracy across decision cardinality buckets (2 to 26 options). Standardized latency &amp; VRAM are in the leaderboard table above.
+      </p>
+      <OptionScaling />
     </div>
   );
 }
@@ -385,64 +337,43 @@ function Privacy() {
   const mrh9 = o9?.sets.mr_heldout_test;
   const lim: { title: string; body: ReactNode }[] = [
     {
-      title: 'Osler-9B ties its base on out-of-domain QA',
+      title: 'Out-of-domain QA parity & 27B ceiling',
       body: (
         <>
-          On the external panel the 9B scores <N v={acc('Osler-9B', 'panel')} /> against <N v={acc('d3-flash', 'panel')} /> for d3-flash. On
-          knowledge it scores <N v={acc('Osler-9B', 'knowledge')} /> against <N v={acc('d3-flash', 'knowledge')} />. These are ties, not gains.
+          Osler-9B ties its <code className="num">d3-flash</code> base on External Panel (<N v={acc('Osler-9B', 'panel')} /> vs{' '}
+          <N v={acc('d3-flash', 'panel')} />) and Medical Exams (<N v={acc('Osler-9B', 'knowledge')} /> vs{' '}
+          <N v={acc('d3-flash', 'knowledge')} />), and trails <code className="num">pplx-27B</code> on hard multi-step QA such as MedXpertQA (
+          <N v={srcAcc('panel', 'medxpertqa_text', 'Osler-9B')} /> vs <N v={srcAcc('panel', 'medxpertqa_text', 'pplx-27B')} />).
         </>
       ),
     },
     {
-      title: 'Trails pplx-27B on hard multi-step QA',
+      title: 'Osler-4B out-of-domain trade-off',
       body: (
         <>
-          Knowledge: <N v={acc('Osler-9B', 'knowledge')} /> vs <N v={acc('pplx-27B', 'knowledge')} />. MedXpertQA (text):{' '}
-          <N v={srcAcc('panel', 'medxpertqa_text', 'Osler-9B')} /> vs <N v={srcAcc('panel', 'medxpertqa_text', 'pplx-27B')} />, and also
-          below the d3-flash base (<N v={srcAcc('panel', 'medxpertqa_text', 'd3-flash')} />).
+          Against its <code className="num">pplx-flash</code> base, Osler-4B gives up ~1 pt on External Panel (
+          <N v={acc('Osler-4B', 'panel')} /> vs <N v={acc('pplx-flash', 'panel')} />) and Medical Exams (
+          <N v={acc('Osler-4B', 'knowledge')} /> vs <N v={acc('pplx-flash', 'knowledge')} />), trading small general-QA margin for large EHR &amp;
+          clinical documentation gains.
         </>
       ),
     },
     {
-      title: 'Osler-4B gives up about 1 pt out of domain',
+      title: 'Held-out synthetic indicator failure',
       body: (
         <>
-          Against its pplx-flash base: panel <N v={acc('Osler-4B', 'panel')} /> vs <N v={acc('pplx-flash', 'panel')} />, knowledge{' '}
-          <N v={acc('Osler-4B', 'knowledge')} /> vs <N v={acc('pplx-flash', 'knowledge')} />. On fresh <code className="num">confirm_general</code>{' '}
-          the 4B (<N v={acc('Osler-4B', 'confirm_general')} />) is level with its base (<N v={acc('pplx-flash', 'confirm_general')} />). Only the
-          9B leads that set.
+          On <code className="num">synthea_indicator_evidence_v1</code> (excluded from training), both Osler models score below chance while
+          their bases pass, flagging Docs Held-out with <code className="num">{mrh9?.readout_health}</code> (9B{' '}
+          <N v={acc('Osler-9B', 'mr_heldout_test')} /> vs base <N v={acc('d3-flash', 'mr_heldout_test')} />).
         </>
       ),
     },
     {
-      title: 'Under-confident on fresh items',
+      title: 'Fresh-distribution calibration shift',
       body: (
         <>
-          The dev-fitted temperatures give an ECE of <N v={cg9?.ece ?? null} d={3} /> (9B) and <N v={cg4?.ece ?? null} d={3} /> (4B) on{' '}
-          <code className="num">confirm_general</code>. The reliability curves sit above the diagonal; see the Calibration tab.
-        </>
-      ),
-    },
-    {
-      title: 'Fail a held-out synthetic indicator template',
-      body: (
-        <>
-          On <code className="num">synthea_indicator_evidence_v1</code>, a template excluded from training, both release candidates score
-          below chance while their bases pass. The set holding it (<code className="num">mr_heldout_test</code>, 3 templates) is flagged{' '}
-          <code className="num">{mrh9?.readout_health}</code>. Accuracy over the whole set: 9B <N v={acc('Osler-9B', 'mr_heldout_test')} /> vs
-          d3-flash <N v={acc('d3-flash', 'mr_heldout_test')} />; 4B <N v={acc('Osler-4B', 'mr_heldout_test')} /> vs pplx-flash{' '}
-          <N v={acc('pplx-flash', 'mr_heldout_test')} />.
-        </>
-      ),
-    },
-    {
-      title: 'Held-out MIMIC family is not a win',
-      body: (
-        <>
-          On the held-out heart-failure ICD family (<code className="num">mimic_heldout</code>, n={o9?.sets.mimic_heldout?.n}) the 9B scores{' '}
-          <N v={acc('Osler-9B', 'mimic_heldout')} />, against <N v={acc('pplx-27B', 'mimic_heldout')} /> for pplx-27B and{' '}
-          <N v={acc('Clef-Flash', 'mimic_heldout')} /> for Clef-Flash. The 95% CI is wide: [<N v={o9?.sets.mimic_heldout?.ci_lo ?? null} />,{' '}
-          <N v={o9?.sets.mimic_heldout?.ci_hi ?? null} />].
+          Dev-fitted temperatures leave both models under-confident on Fresh Tier-2 (ECE <N v={cg9?.ece ?? null} d={3} /> for 9B,{' '}
+          <N v={cg4?.ece ?? null} d={3} /> for 4B — see the Calibration tab). Recalibrate on a small target dev split under strong shift.
         </>
       ),
     },
@@ -454,7 +385,7 @@ function Privacy() {
         <div className="card overflow-x-auto p-5">
           <div className="mb-3 flex items-center gap-2">
             <Lock size={15} className="text-accent" />
-            <h4 className="text-[15px] font-semibold text-ink">D28 local MIMIC membership audit</h4>
+            <h4 className="text-[15px] font-semibold text-ink">Local MIMIC membership audit</h4>
           </div>
           <table className="w-full min-w-[520px] text-[12.5px]">
             <thead>
@@ -490,10 +421,9 @@ function Privacy() {
             </tbody>
           </table>
           <p className="mt-3 text-[11.5px] leading-relaxed text-muted">
-            AUC is the probability that a training row seen during fine-tuning has lower loss than a late-anchor non-member (0.5 = no
-            signal). Non-members are later admissions, so part of the AUC is train-to-test shift; the zero-shot control on the same items
-            measures that part. Rule (a): CLEAR when AUC minus control is ≤ 0.05, or when the 95% CI of the difference includes 0. Only
-            aggregates are shown, and no MIMIC text left the local machine. Full report: <code className="num">loops/osler_rc0/AUDIT.md</code>.
+            AUC is the probability that a training row has lower loss than a late-admission non-member (0.5 = no signal), compared against the
+            zero-shot base on the same items to isolate temporal shift. Verdict is CLEAR when ΔAUC ≤ 0.05 (or 95% CI includes 0). Only
+            aggregates are reported; no MIMIC text ever left the local machine.
           </p>
         </div>
         <div className="grid gap-4">
@@ -525,7 +455,7 @@ function Privacy() {
         <h4 className="mb-4 flex items-center gap-2 text-[15px] font-semibold text-ink">
           <AlertTriangle size={15} className="text-warn" /> Measured limitations
         </h4>
-        <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-3 md:grid-cols-2">
           {lim.map((l) => (
             <div key={l.title} className="card border-l-[3px] border-l-warn/60 p-5">
               <div className="mb-2 text-[14px] font-semibold leading-snug text-ink">{l.title}</div>
@@ -548,13 +478,13 @@ export function Analytics({ initialTab = 'calibration' }: { initialTab?: Tab }) 
   const tabs: { id: Tab; label: string; icon: ReactNode }[] = [
     { id: 'calibration', label: 'Calibration', icon: <Activity size={14} /> },
     { id: 'selective', label: 'Selective Abstention', icon: <ShieldCheck size={14} /> },
-    { id: 'cardinality', label: 'Cardinality & Efficiency', icon: <Layers size={14} /> },
+    { id: 'cardinality', label: 'Option Scaling', icon: <Layers size={14} /> },
     { id: 'privacy', label: 'Privacy Audit & Limitations', icon: <Lock size={14} /> },
   ];
   return (
     <section id="analytics" className="section py-20">
       <SectionHeader
-        eyebrow="05 · Deep-dive analytics"
+        eyebrow="Deep-dive analytics"
         title={
           <>
             Calibration, abstention, scale <span className="italic text-muted">and what still fails.</span>

@@ -1,5 +1,5 @@
 import { useTheme } from './lib/theme';
-import { data } from './lib/data';
+import { links } from './lib/data';
 import { Nav } from './components/Nav';
 import { Hero } from './components/Hero';
 import { Explorer } from './components/Explorer';
@@ -7,7 +7,6 @@ import { Pareto } from './components/Pareto';
 import { Leaderboard } from './components/Leaderboard';
 import { Analytics } from './components/Analytics';
 import { Footer, Quickstart, Submit } from './components/Bottom';
-import { links } from './lib/data';
 
 export type Mode = 'full' | 'leaderboard';
 
@@ -19,10 +18,10 @@ function CompactIntro() {
         Calibrated medical decision models, <span className="italic text-accent">measured honestly.</span>
       </h1>
       <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-muted">
-        12 models on 9 frozen sets. The public tier (<code className="num">confirm_general</code>) is open for submissions, and the private EHR
-        tier is run locally under the PhysioNet DUA. Missing cells are never imputed.{' '}
+        12 models evaluated across 9 frozen sets. The public tier (Fresh Tier-2) is open for submissions; the private EHR tier is scored
+        locally under the PhysioNet DUA. Missing cells are never imputed.{' '}
         <a href={links.landing_page} className="link">
-          Read about Osler →
+          Full project &amp; analytics →
         </a>
       </p>
     </div>
@@ -48,11 +47,15 @@ export default function App({ mode }: { mode: Mode }) {
         )}
         <Pareto />
         <Leaderboard />
-        <Analytics />
-        {!compact && <Quickstart />}
+        {!compact && (
+          <>
+            <Analytics />
+            <Quickstart />
+          </>
+        )}
         <Submit />
       </main>
-      <Footer generated={data.generated_utc} />
+      <Footer />
     </div>
   );
 }

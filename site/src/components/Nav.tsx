@@ -15,7 +15,6 @@ const FULL_LINKS = [
 const LB_LINKS = [
   ['pareto', 'Pareto'],
   ['leaderboard', 'Leaderboard'],
-  ['analytics', 'Analytics'],
   ['submit', 'Submit'],
 ] as const;
 

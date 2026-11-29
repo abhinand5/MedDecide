@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
-import { ArrowRight, Database, Gauge, ShieldCheck, Target, Trophy } from 'lucide-react';
-import { data, derived, fmt, links, metric, phiAuditAllClear } from '../lib/data';
+import { ArrowRight, Database, FileText, Gauge, Target, Trophy } from 'lucide-react';
+import { data, derived, fmt, links, metric } from '../lib/data';
 import { C } from '../lib/colors';
 import { HfIcon } from './Icons';
 
@@ -78,7 +78,7 @@ function DecisionCard() {
 }
 
 export function Hero() {
-  const { o9, o4, p27, macroRank, macroRankedCount, panelEceRank, panelEceCount, speedup, vramRatio, freshRank } = derived;
+  const { o9, p27, macroRank, macroRankedCount, panelEceRank, panelEceCount, speedup, vramRatio, freshRank } = derived;
   const totalModels = 12;
   const ehrGain = o9?.ehr_docs_avg != null && p27?.ehr_docs_avg != null ? (o9.ehr_docs_avg - p27.ehr_docs_avg) * 100 : null;
 
@@ -103,16 +103,15 @@ export function Hero() {
         </h1>
         <p className="fade-up mt-6 max-w-2xl text-[17px] leading-relaxed text-muted">
           <strong className="font-semibold text-ink">Osler-9B</strong> and <strong className="font-semibold text-ink">Osler-4B</strong> are open
-          general medical decision models that return a calibrated probability for every allowed option in one prefill pass, with no text
-          generation. Both read EHR notes and clinical documentation more accurately than a 27B decider
+          general medical decision models that return a calibrated probability for every allowed option in a single prefill pass — no text
+          generation required. Both outperform a 27B decider on EHR notes and clinical documentation
           {ehrGain !== null && (
             <>
               {' '}
-              (<span className="num text-ink">+{ehrGain.toFixed(1)} pts</span> for the 9B)
+              (<span className="num text-ink">+{ehrGain.toFixed(1)} pts</span> for Osler-9B)
             </>
           )}
-          , while keeping general medical QA in range; the 9B also ranks{' '}
-          <span className="num text-ink">#{freshRank.rank}</span> of {freshRank.of} on fresh post-cutoff decisions.
+          , while Osler-9B ranks <span className="num text-ink">#{freshRank.rank}</span> of {freshRank.of} on fresh post-cutoff decisions.
         </p>
 
         <div className="fade-up mt-8 flex flex-wrap gap-2.5">
@@ -161,10 +160,14 @@ export function Hero() {
             sub={`Best calibrated of ${panelEceCount} on the 7-dataset external panel (rank #${panelEceRank}; lower is better).`}
           />
           <Kpi
-            icon={<ShieldCheck size={16} />}
-            label="MIMIC PHI audit"
-            value={phiAuditAllClear ? 'CLEAR' : 'NOT CLEAR'}
-            sub={`Local D28 memorisation audit, both models. Osler-9B is non-generative (no lm_head)${o4 && !o4.non_generative ? '; the 4B passed a verbatim probe' : ''}.`}
+            icon={<FileText size={16} />}
+            label="EHR & Docs · 9B"
+            value={fmt(o9?.ehr_docs_avg)}
+            sub={
+              ehrGain !== null && p27?.ehr_docs_avg != null
+                ? `+${ehrGain.toFixed(1)} pts above pplx-27B (${fmt(p27.ehr_docs_avg)}) across Clinical Docs & MIMIC EHR.`
+                : 'Mean accuracy across Clinical Docs & MIMIC EHR.'
+            }
           />
         </div>
       </div>

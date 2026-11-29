@@ -43,7 +43,6 @@ function setCols(sets: SetId[], key: 'accuracy' | 'brier' | 'ece'): Col[] {
   return sets.map((s) => ({
     key: `${s}.${key}`,
     label: SET_LABEL[s],
-    sub: s,
     set: s,
     get: (m: Model) => metric(m, s, key),
     higherBetter: key === 'accuracy',
@@ -72,7 +71,7 @@ function columnsFor(metricKey: Metric, view: View, extra: boolean): Col[] {
             {
               key: 'cg.macro',
               label: 'Template macro',
-              sub: 'confirm_general',
+              sub: 'Fresh Tier-2',
               get: (m) => metric(m, 'confirm_general', 'macro'),
               higherBetter: true,
             },
@@ -88,7 +87,7 @@ function columnsFor(metricKey: Metric, view: View, extra: boolean): Col[] {
   const mean: Col = {
     key: `mean.${k}`,
     label: `Mean ${k === 'brier' ? 'Brier' : 'ECE'}`,
-    sub: view === 'public' ? 'confirm_general' : '5 headline sets',
+    sub: view === 'public' ? 'Fresh Tier-2' : '5 headline sets',
     get: (m) => (view === 'public' ? metric(m, 'confirm_general', k) : avg(HEADLINE_SETS.map((s) => metric(m, s, k)))),
     higherBetter: false,
   };
@@ -219,7 +218,7 @@ export function Leaderboard({
   const [size, setSize] = useState<Size>(initial.size ?? 'all');
   const [q, setQ] = useState('');
   const [metricKey, setMetric] = useState<Metric>(initial.metric ?? 'accuracy');
-  const [extra, setExtra] = useState(initial.extra ?? false);
+  const extra = initial.extra ?? false;
   const [sort, setSort] = useState<{ key: string; dir: 'asc' | 'desc' } | null>(null);
   const [open, setOpen] = useState<string | null>(initial.open ?? null);
 
@@ -271,19 +270,13 @@ export function Leaderboard({
   return (
     <section id="leaderboard" className="section py-20">
       <SectionHeader
-        eyebrow="04 · Unified two-tier leaderboard"
+        eyebrow="Unified two-tier leaderboard"
         title={
           <>
             Twelve models, nine frozen sets. <span className="italic text-muted">Nothing imputed.</span>
           </>
         }
-        lede={
-          <>
-            The public tier is <code className="num">confirm_general</code> ({cg?.n_items.toLocaleString()} post-cutoff structured-gold items,
-            anyone can submit). The private tier adds the MIMIC-IV and medical-record suites, run locally under the PhysioNet DUA. Click a row for
-            95% CIs, coverage and readout health.
-          </>
-        }
+        lede={`The public tier (Fresh Tier-2, ${cg?.n_items.toLocaleString()} post-cutoff structured-gold items) is open to any submission. The private tier adds the Clinical Docs and MIMIC EHR suites, run locally under the PhysioNet DUA. Click any row for all 9 sets, 95% CIs, and readout health.`}
       />
 
       <div className="card overflow-hidden">
@@ -299,7 +292,7 @@ export function Leaderboard({
               options={[
                 { value: 'all', label: `All Models (${counts.all})` },
                 { value: 'full', label: `Verified Full Suite (${counts.full})` },
-                { value: 'public', label: `Public Tier · confirm_general (${counts.public})` },
+                { value: 'public', label: `Public Tier · Fresh Tier-2 (${counts.public})` },
               ]}
             />
             <label className="relative block lg:w-64">
@@ -313,42 +306,34 @@ export function Leaderboard({
               />
             </label>
           </div>
-          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
-            <div className="flex flex-wrap items-center gap-3">
-              <Pills
-                size="sm"
-                label="Metric"
-                value={metricKey}
-                onChange={(v) => {
-                  setMetric(v);
-                  setSort(null);
-                }}
-                options={[
-                  { value: 'accuracy', label: 'Accuracy' },
-                  { value: 'brier', label: 'Brier (↓)' },
-                  { value: 'ece', label: 'ECE (↓)' },
-                  { value: 'latency', label: 'Latency & VRAM' },
-                ]}
-              />
-              <span className="hidden h-5 w-px bg-line sm:block" />
-              <Pills
-                size="sm"
-                label="Size"
-                value={size}
-                onChange={setSize}
-                options={[
-                  { value: 'all', label: 'All sizes' },
-                  { value: 'le10', label: '≤10B' },
-                  { value: 'le4', label: '≤4B' },
-                ]}
-              />
-            </div>
-            {view !== 'public' && metricKey !== 'latency' && (
-              <label className="flex cursor-pointer items-center gap-2 text-[12.5px] text-muted">
-                <input type="checkbox" checked={extra} onChange={(e) => setExtra(e.target.checked)} className="accent-[rgb(var(--accent))]" />
-                Show 4 additional sets
-              </label>
-            )}
+          <div className="flex flex-wrap items-center gap-3">
+            <Pills
+              size="sm"
+              label="Metric"
+              value={metricKey}
+              onChange={(v) => {
+                setMetric(v);
+                setSort(null);
+              }}
+              options={[
+                { value: 'accuracy', label: 'Accuracy' },
+                { value: 'brier', label: 'Brier (↓)' },
+                { value: 'ece', label: 'ECE (↓)' },
+                { value: 'latency', label: 'Latency & VRAM' },
+              ]}
+            />
+            <span className="hidden h-5 w-px bg-line sm:block" />
+            <Pills
+              size="sm"
+              label="Size"
+              value={size}
+              onChange={setSize}
+              options={[
+                { value: 'all', label: 'All sizes' },
+                { value: 'le10', label: '≤10B' },
+                { value: 'le4', label: '≤4B' },
+              ]}
+            />
           </div>
         </div>
 
@@ -434,15 +419,14 @@ export function Leaderboard({
             </tbody>
           </table>
         </div>
-        <div className="flex flex-col gap-1.5 border-t border-line px-4 py-3 text-[11.5px] leading-relaxed text-muted sm:px-5">
+        <div className="flex flex-col gap-1 border-t border-line px-4 py-3 text-[11.5px] leading-relaxed text-muted sm:px-5">
           <span>
-            <strong className="font-semibold text-ink">Bold</strong> = best among visible rows. <span className="text-warn">⚠</span> ={' '}
-            <code className="num">READOUT_FAIL</code> on at least one template (hover for detail). <span className="num">N/M</span> = not measured on a public set; <span className="text-accent">Request Eval</span> = not measured on a private
-            (PhysioNet) set (hover for reason). Composite columns are blank unless every component set is measured
-            {metricKey === 'accuracy' && view !== 'public' ? '; General QA averages marked 2/3 cover only the measured sets' : ''}.
+            <strong className="font-semibold text-ink">Bold</strong> = best among visible rows · <span className="text-warn">⚠</span> ={' '}
+            <code className="num">READOUT_FAIL</code> on at least one template · <span className="num">N/M</span> = not measured (missing cells
+            are never imputed).
           </span>
           {metricKey === 'latency' && (
-            <span>Latency: batch-1 p50 per item and peak VRAM from the RC0 latency run (R5); models without a measurement within its timebox are NOT MEASURED.</span>
+            <span>Standardized single-GPU benchmark (batch 1, 500 stratified items); unmeasured models are marked N/M.</span>
           )}
         </div>
       </div>

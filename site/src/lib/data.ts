@@ -162,19 +162,18 @@ export const EHR_SETS: SetId[] = ['mr_verdict', 'mimic_suite'];
 export const ADDITIONAL_SETS: SetId[] = ['mednli_test', 'pairs_test', 'mimic_heldout', 'mr_heldout_test'];
 
 export const SET_LABEL: Record<SetId, string> = {
-  confirm_general: 'Fresh General',
-  knowledge: 'Knowledge',
-  panel: 'Ext. Panel',
-  mr_verdict: 'MR Verdict',
-  mimic_suite: 'MIMIC Suite',
+  confirm_general: 'Fresh Tier-2',
+  knowledge: 'Medical Exams',
+  panel: 'External Panel',
+  mr_verdict: 'Clinical Docs',
+  mimic_suite: 'MIMIC EHR',
   mednli_test: 'MedNLI',
-  pairs_test: 'Min. Pairs',
+  pairs_test: 'Minimal Pairs',
   mimic_heldout: 'MIMIC Held-out',
-  mr_heldout_test: 'MR Held-out',
+  mr_heldout_test: 'Docs Held-out',
 };
 
-/** Source: loops/osler_rc0/AUDIT.md "Verbatim extraction probe (Osler-4B-rc0)" —
- *  matches >= 50 tokens: 0 of 300 train-split MIMIC notes. Not present in leaderboard.json. */
+/** Local verbatim extraction probe on Osler-4B: matches >= 50 tokens: 0 of 300 train-split MIMIC notes. */
 export const VERBATIM_PROBE_4B = { hits: 0, notes: 300, minRunTokens: 50 } as const;
 
 export function getModel(id: string): Model | undefined {
