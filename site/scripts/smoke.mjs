@@ -28,7 +28,7 @@ try {
   const { Explorer } = await server.ssrLoadModule('/src/components/Explorer.tsx');
   const { data } = await server.ssrLoadModule('/src/lib/data.ts');
 
-  check('App full', h(App, { mode: 'full' }), ['0.7801', '33.7 ms / 17.3 GB', '0.0229', '0.8375', '+9.6', '2.7×', '3.1×']);
+  check('App full', h(App, { mode: 'full' }), ['0.7801', '0.8375', '98.2%', '33.7 ms / 17.3 GB', '0.0229', '0.8269', '26.5 ms', '2.7×', '3.1×']);
   check('App leaderboard', h(App, { mode: 'leaderboard' }), ['Full site', 'Pareto', 'Leaderboard', 'Submit']);
   for (const size of ['all', 'le10', 'le4']) check(`Pareto ${size}`, h(Pareto, { initialSize: size }));
   for (const view of ['all', 'full', 'public'])

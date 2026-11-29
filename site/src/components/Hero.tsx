@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
-import { ArrowRight, Database, FileText, Gauge, Target, Trophy } from 'lucide-react';
-import { data, derived, fmt, links, metric } from '../lib/data';
+import { ArrowRight, Database, FileText, Gauge, ShieldCheck, Trophy } from 'lucide-react';
+import { data, derived, fmt, links, metric, pct } from '../lib/data';
 import { C } from '../lib/colors';
 import { HfIcon } from './Icons';
 
@@ -78,9 +78,12 @@ function DecisionCard() {
 }
 
 export function Hero() {
-  const { o9, p27, macroRank, macroRankedCount, panelEceRank, panelEceCount, speedup, vramRatio, freshRank } = derived;
+  const { o9, o4, p27, macroRank, macroRankedCount, panelEceRank, panelEceCount, speedup, vramRatio, freshRank, mr80, mr50 } = derived;
   const totalModels = 12;
-  const ehrGain = o9?.ehr_docs_avg != null && p27?.ehr_docs_avg != null ? (o9.ehr_docs_avg - p27.ehr_docs_avg) * 100 : null;
+  const ehrGain9 = o9?.ehr_docs_avg != null && p27?.ehr_docs_avg != null ? (o9.ehr_docs_avg - p27.ehr_docs_avg) * 100 : null;
+  const ehrGain4 = o4?.ehr_docs_avg != null && p27?.ehr_docs_avg != null ? (o4.ehr_docs_avg - p27.ehr_docs_avg) * 100 : null;
+  const fresh9 = o9 ? metric(o9, 'confirm_general', 'accuracy') : null;
+  const panelEce9 = o9 ? metric(o9, 'panel', 'ece') : null;
 
   return (
     <section id="overview" className="relative overflow-hidden">
@@ -103,15 +106,23 @@ export function Hero() {
         </h1>
         <p className="fade-up mt-6 max-w-2xl text-[17px] leading-relaxed text-muted">
           <strong className="font-semibold text-ink">Osler-9B</strong> and <strong className="font-semibold text-ink">Osler-4B</strong> are open
-          general medical decision models that return a calibrated probability for every allowed option in a single prefill pass — no text
-          generation required. Both outperform a 27B decider on EHR notes and clinical documentation
-          {ehrGain !== null && (
+          general medical &amp; clinical decision models returning calibrated probabilities across 2–255 options in a single prefill pass.
+          Osler-9B ranks <span className="num text-ink">#{macroRank}</span> of {totalModels} overall,{' '}
+          <span className="num text-ink">#{freshRank.rank}</span> on fresh post-cutoff decisions, and top-2 on Medical Exams &amp; External Panel —
+          while both sizes beat a 27B decider on EHR &amp; clinical documentation
+          {ehrGain9 !== null && (
             <>
               {' '}
-              (<span className="num text-ink">+{ehrGain.toFixed(1)} pts</span> for Osler-9B)
+              (<span className="num text-ink">+{ehrGain9.toFixed(1)} pts</span> for 9B
+              {ehrGain4 !== null && (
+                <>
+                  , <span className="num text-ink">+{ehrGain4.toFixed(1)} pts</span> for 4B
+                </>
+              )}
+              )
             </>
           )}
-          , while Osler-9B ranks <span className="num text-ink">#{freshRank.rank}</span> of {freshRank.of} on fresh post-cutoff decisions.
+          .
         </p>
 
         <div className="fade-up mt-8 flex flex-wrap gap-2.5">
@@ -137,11 +148,27 @@ export function Hero() {
             icon={<Trophy size={16} />}
             label="5-Set Macro · 9B"
             value={fmt(o9?.five_set_macro)}
-            sub={`#${macroRank} of ${totalModels} evaluated (${macroRankedCount} with all five headline sets measured).`}
+            sub={`#${macroRank} of ${totalModels} overall (${macroRankedCount} full-suite); #${freshRank.rank} on Fresh Tier-2 (${fmt(fresh9)}) & best ≤10B on Exams & Panel.`}
+          />
+          <Kpi
+            icon={<FileText size={16} />}
+            label="EHR & Docs · 9B / 4B"
+            value={fmt(o9?.ehr_docs_avg)}
+            sub={
+              ehrGain9 !== null && ehrGain4 !== null && p27?.ehr_docs_avg != null
+                ? `+${ehrGain9.toFixed(1)} pts over pplx-27B (${fmt(p27.ehr_docs_avg)}); Osler-4B also leads 27B by +${ehrGain4.toFixed(1)} pts (${fmt(o4?.ehr_docs_avg)}).`
+                : 'Mean accuracy across Clinical Docs & MIMIC EHR.'
+            }
+          />
+          <Kpi
+            icon={<ShieldCheck size={16} />}
+            label="Abstention · Panel ECE"
+            value={pct(mr80)}
+            sub={`at 80% coverage (${pct(mr50)} at 50%) on Clinical Docs; #${panelEceRank} of ${panelEceCount} on External Panel ECE (${fmt(panelEce9)}).`}
           />
           <Kpi
             icon={<Gauge size={16} />}
-            label="Batch-1 p50 · VRAM"
+            label="Speed & VRAM · 9B / 4B"
             value={
               <>
                 {o9?.p50_ms_b1?.toFixed(1)}
@@ -151,24 +178,41 @@ export function Hero() {
                 <span className="text-[0.95rem] font-medium text-muted"> GB</span>
               </>
             }
-            sub={`${speedup?.toFixed(1)}× faster and ${vramRatio?.toFixed(1)}× less peak VRAM than pplx-27B (${p27?.p50_ms_b1?.toFixed(1)} ms / ${p27?.peak_vram_gb?.toFixed(1)} GB).`}
+            sub={`${speedup?.toFixed(1)}× faster & ${vramRatio?.toFixed(1)}× less VRAM than pplx-27B; Osler-4B runs in ${o4?.p50_ms_b1?.toFixed(1)} ms / ${o4?.peak_vram_gb?.toFixed(1)} GB (#3 overall).`}
           />
-          <Kpi
-            icon={<Target size={16} />}
-            label="Panel ECE · 9B"
-            value={fmt(o9 ? metric(o9, 'panel', 'ece') : null)}
-            sub={`Best calibrated of ${panelEceCount} on the 7-dataset external panel (rank #${panelEceRank}; lower is better).`}
-          />
-          <Kpi
-            icon={<FileText size={16} />}
-            label="EHR & Docs · 9B"
-            value={fmt(o9?.ehr_docs_avg)}
-            sub={
-              ehrGain !== null && p27?.ehr_docs_avg != null
-                ? `+${ehrGain.toFixed(1)} pts above pplx-27B (${fmt(p27.ehr_docs_avg)}) across Clinical Docs & MIMIC EHR.`
-                : 'Mean accuracy across Clinical Docs & MIMIC EHR.'
-            }
-          />
+        </div>
+
+        <div className="mt-4 grid gap-3 md:grid-cols-2">
+          <div className="card flex items-start justify-between gap-4 px-5 py-4">
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="font-semibold text-accent">Osler-9B</span>
+                <span className="badge bg-accent/10 text-accent">Flagship · Non-generative</span>
+              </div>
+              <p className="mt-1.5 text-[13px] leading-snug text-muted">
+                8.39B · 17.3 GB VRAM · #1 overall (0.7801), best ≤10B across Medical Exams, External Panel, Fresh Tier-2 &amp; EHR/Docs. Native{' '}
+                <code className="num text-ink">vllm-sr</code> serving; no <code className="num text-ink">lm_head</code>.
+              </p>
+            </div>
+            <a href={links.hf_osler_9b} target="_blank" rel="noreferrer" className="shrink-0 font-mono text-[11.5px] text-accent hover:underline">
+              HF →
+            </a>
+          </div>
+          <div className="card flex items-start justify-between gap-4 px-5 py-4">
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="font-semibold text-ink">Osler-4B</span>
+                <span className="badge bg-subtle text-ink">Compact · 9.6 GB VRAM</span>
+              </div>
+              <p className="mt-1.5 text-[13px] leading-snug text-muted">
+                4.55B · 26.5 ms/item · #3 overall (0.7530, within 0.7 pts of 27B at 5.5× less VRAM). Beats 27B on Fresh Tier-2 &amp; EHR/Docs and
+                leads ≤4B across all five headline sets.
+              </p>
+            </div>
+            <a href={links.hf_osler_4b} target="_blank" rel="noreferrer" className="shrink-0 font-mono text-[11.5px] text-accent hover:underline">
+              HF →
+            </a>
+          </div>
         </div>
       </div>
     </section>
