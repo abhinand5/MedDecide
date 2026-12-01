@@ -1,6 +1,7 @@
 {
   "generated_utc": "2026-11-29T11:04:04Z",
   "links": {
+    "arxiv": "https://arxiv.org/abs/2611.39842",
     "github": "https://github.com/abhinand5/MedDecide",
     "landing_page": "https://abhinand5.github.io/MedDecide",
     "hf_osler_9b": "https://huggingface.co/abhinand/Osler-9B",

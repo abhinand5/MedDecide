@@ -1,9 +1,13 @@
 # MedDecide & Osler
 
+[![arXiv](https://img.shields.io/badge/arXiv-2611.39842-b31b1b.svg)](https://arxiv.org/abs/2611.39842)
+[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://www.apache.org/licenses/LICENSE-2.0)
+
 **Osler-9B** and **Osler-4B** are open, Apache-2.0 **general medical & clinical decision models** that return calibrated probability distributions over 2–255 typed options (`noul` yes/no, `choice`, `score`) in a **single prefill pass** — no text generation.
 
 Across a unified **14-model, 9-frozen-set (35,769-item) benchmark** (all 14 models with full 5-headline-set coverage), **Osler-9B** ranks **#1 overall** on 5-set macro (`0.7801`), **#1** on fresh post-cutoff decisions (`0.9008`), **#1 best calibrated of all 14 models** on the 7-dataset External Panel (`ECE 0.0229`, 4× better than `elephant-1`), and **top-3 overall** on Medical Exams & External Panel (2.2× faster than `elephant-1`) — while both **Osler-9B** (`+9.6 pts`) and **Osler-4B** (`+8.6 pts` in `9.6 GB` VRAM) outperform a 27B decider on EHR notes and clinical documentation, reaching **98.2% accuracy at 80% coverage** (`99.8%` at 50%) via confidence-thresholded abstention.
 
+- **Paper (arXiv):** [Osler: Open Medical Decision Models and MedDecide-Bench (arXiv:2611.39842)](https://arxiv.org/abs/2611.39842)
 - **Project Page & Interactive Explorer:** [abhinand5.github.io/MedDecide](https://abhinand5.github.io/MedDecide)
 - **Live Leaderboard Space:** [abhinand/MedDecide-Leaderboard](https://huggingface.co/spaces/abhinand/MedDecide-Leaderboard)
 - **Public Benchmark (`confirm_general`, 5,988 fresh items):** [abhinand/MedDecide-Bench](https://huggingface.co/datasets/abhinand/MedDecide-Bench)
@@ -76,7 +80,7 @@ For production HTTP serving of **Osler-9B**, use **vLLM Semantic Router** (`vllm
 
 ## Safety, Privacy & Limitations
 
-- **MIMIC PHI / memorisation audit:** Both models cleared a local MIMIC-IV membership-inference audit (`ΔAUC +0.0468` 9B / `+0.0248` 4B vs. zero-shot base controls, threshold `≤ 0.05`). **Osler-9B** has no `lm_head` (cannot generate free text); **Osler-4B** yielded `0/300` verbatim matches and `20/20` token-identical base generation with its adapter disabled.
+- **MIMIC PHI / memorisation audit:** Both models cleared a local MIMIC-IV membership-inference audit (`ΔAUC +0.0468` 9B / `+0.0248` 4B vs. zero-shot base controls, threshold `≤ 0.05`; `loops/osler_rc0/AUDIT.md`). **Osler-9B** has no `lm_head` (cannot generate free text); **Osler-4B** yielded `0/300` verbatim matches and `20/20` token-identical base generation with its adapter disabled.
 - **Honest limitations:**
   - `Osler-9B` ties (does not beat) its `d3-flash` base on Medical Exams (`0.7322` vs. `0.7335`) and External Panel (`0.5927` vs. `0.5899`), and trails `pplx-27B` on hard multi-step QA (`MedXpertQA`, `MMLU-Pro Health`).
   - `Osler-4B` trades ~1 pt vs. its `pplx-flash` base on External Panel (`0.5502` vs. `0.5615`) and Medical Exams (`0.6728` vs. `0.6835`) for large EHR/docs gains and improved Brier on 4 of 5 headline sets.
@@ -86,13 +90,30 @@ For production HTTP serving of **Osler-9B**, use **vLLM Semantic Router** (`vllm
 
 ---
 
-## Repository Layout
+## Key Documentation & Artifacts
 
-- `site/` — Landing page & interactive two-tier leaderboard (GitHub Pages + HF Static Space)
-- `src/meddecide/` — Core schema, model adapters, trainer, calibration, evaluation, and synthetic data modules
-- `scripts/` — Training, evaluation, calibration, latency, PHI audit, and submission scripts
-- `configs/` — Experiment and model configurations
-- `tests/` — Unit test suite
-- `docs/examples.md` — Real-world clinical decision examples across `noul`, `choice`, and `score`
-- `docs/leaderboard.md` — Unified 14-model × 9-frozen-set evaluation leaderboard
-- `docs/benchmark/` — MedDecide-Bench item schema and dataset documentation
+- **Real-World Clinical Decision Examples:** [docs/examples.md](docs/examples.md)
+- **Unified 14-Model Leaderboard:** [docs/leaderboard.md](docs/leaderboard.md) and [loops/osler_rc0/LEADERBOARD.md](loops/osler_rc0/LEADERBOARD.md)
+- **Paper Drafting Guide (self-contained):** [docs/paper/PAPER_GUIDE.md](docs/paper/PAPER_GUIDE.md)
+- **Reporting Database (DuckDB, 21 aggregate tables):** [docs/paper/osler_rc0_reporting.duckdb](docs/paper/osler_rc0_reporting.duckdb)
+- **Pareto Frontier & Paired Comparisons:** [loops/osler_rc0/PARETO.md](loops/osler_rc0/PARETO.md)
+- **MIMIC PHI / Memorisation Audit:** [loops/osler_rc0/AUDIT.md](loops/osler_rc0/AUDIT.md)
+- **Synthesis & Model Cards:** [loops/osler_rc0/FINDINGS.md](loops/osler_rc0/FINDINGS.md), [MODEL_CARD_9B.md](loops/osler_rc0/MODEL_CARD_9B.md), [MODEL_CARD_4B.md](loops/osler_rc0/MODEL_CARD_4B.md)
+- **Benchmark Schema & Program Plan:** [docs/benchmark/schema.md](docs/benchmark/schema.md), [docs/plans/PROGRAM.md](docs/plans/PROGRAM.md)
+- **Operating Guide:** [AGENTS.md](AGENTS.md)
+
+---
+
+## Citation
+
+```bibtex
+@misc{balachandran2026osler,
+  title         = {Osler: Open Medical Decision Models and MedDecide-Bench},
+  author        = {Abhinand Balachandran},
+  year          = {2026},
+  eprint        = {2611.39842},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2611.39842}
+}
+```
