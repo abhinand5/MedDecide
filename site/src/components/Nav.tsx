@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Moon, Sun, Menu, X, ArrowLeft } from 'lucide-react';
+import { Moon, Sun, Menu, X, ArrowLeft, FileText } from 'lucide-react';
 import { links } from '../lib/data';
 import { GithubIcon, HfIcon } from './Icons';
 import type { Theme } from '../lib/theme';
@@ -69,6 +69,9 @@ export function Nav({ theme, onToggle, compact }: { theme: Theme; onToggle: () =
           <button onClick={onToggle} className="grid h-9 w-9 place-items-center rounded-full border border-line bg-card text-muted transition hover:text-ink" aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}>
             {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
           </button>
+          <a href={links.arxiv} target="_blank" rel="noreferrer" className="hidden h-9 items-center gap-1.5 rounded-full border border-line bg-card px-3 text-[13px] font-medium text-ink transition hover:border-ink/40 sm:inline-flex">
+            <FileText size={14} /> Paper
+          </a>
           <a href={links.github} target="_blank" rel="noreferrer" className="hidden h-9 items-center gap-2 rounded-full border border-line bg-card px-3 text-[13px] font-medium text-ink transition hover:border-ink/40 sm:inline-flex">
             <GithubIcon size={15} /> GitHub
           </a>

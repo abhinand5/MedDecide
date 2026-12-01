@@ -196,12 +196,14 @@ export function Submit() {
 }
 
 // ---------------------------------------------------------------- Citation & footer
-const BIBTEX = `@misc{abhinand2026osler,
-  author = {Abhinand},
-  title  = {Osler: Calibrated Single-Pass Medical Decision Models},
-  year   = {2026},
-  note   = {Technical report / arXiv forthcoming},
-  url    = {https://github.com/abhinand5/MedDecide}
+const BIBTEX = `@misc{balachandran2026osler,
+  title         = {Osler: Open Medical Decision Models and MedDecide-Bench},
+  author        = {Abhinand Balachandran},
+  year          = {2026},
+  eprint        = {2611.39842},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2611.39842}
 }`;
 
 export function Footer() {
@@ -217,6 +219,7 @@ export function Footer() {
     {
       h: 'Benchmark',
       items: [
+        ['Paper (arXiv:2611.39842)', links.arxiv],
         ['MedDecide-Bench dataset', links.hf_bench],
         ['Leaderboard Space', links.hf_space],
         ['Landing page', links.landing_page],

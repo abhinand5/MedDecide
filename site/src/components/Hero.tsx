@@ -126,7 +126,10 @@ export function Hero() {
         </p>
 
         <div className="fade-up mt-8 flex flex-wrap gap-2.5">
-          <a href={links.hf_osler_9b} target="_blank" rel="noreferrer" className="btn-primary">
+          <a href={links.arxiv} target="_blank" rel="noreferrer" className="btn-primary">
+            <FileText size={15} /> Read Paper (arXiv)
+          </a>
+          <a href={links.hf_osler_9b} target="_blank" rel="noreferrer" className="btn-ghost">
             <HfIcon size={15} /> Osler-9B on HF
           </a>
           <a href={links.hf_osler_4b} target="_blank" rel="noreferrer" className="btn-ghost">

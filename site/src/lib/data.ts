@@ -128,6 +128,7 @@ export interface ClinicalExample {
 }
 
 export interface Links {
+  arxiv: string;
   github: string;
   landing_page: string;
   hf_osler_9b: string;

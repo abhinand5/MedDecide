@@ -2,6 +2,7 @@
 
 Unified **14-model × 9-frozen-set evaluation** (35,769 items; all 14 models with full 5-headline-set coverage) recomputed from per-item probability files with 2,000-resample paired bootstrap 95% CIs, multi-class Brier, 15-bin ECE, and readout-health checks. Missing cells are never imputed.
 
+- **Paper (arXiv):** [arXiv:2611.39842](https://arxiv.org/abs/2611.39842)
 - **Interactive Leaderboard & Analytics:** [abhinand/MedDecide-Leaderboard](https://huggingface.co/spaces/abhinand/MedDecide-Leaderboard) · [abhinand5.github.io/MedDecide](https://abhinand5.github.io/MedDecide)
 - **Public Tier Dataset (`confirm_general`, 5,988 fresh items):** [abhinand/MedDecide-Bench](https://huggingface.co/datasets/abhinand/MedDecide-Bench)
 - **Clinical Vignette Examples:** [docs/examples.md](examples.md)
