@@ -80,7 +80,7 @@ For production HTTP serving of **Osler-9B**, use **vLLM Semantic Router** (`vllm
 
 ## Safety, Privacy & Limitations
 
-- **MIMIC PHI / memorisation audit:** Both models cleared a local MIMIC-IV membership-inference audit (`ΔAUC +0.0468` 9B / `+0.0248` 4B vs. zero-shot base controls, threshold `≤ 0.05`; `loops/osler_rc0/AUDIT.md`). **Osler-9B** has no `lm_head` (cannot generate free text); **Osler-4B** yielded `0/300` verbatim matches and `20/20` token-identical base generation with its adapter disabled.
+- **MIMIC PHI / memorisation audit:** Both models cleared a local MIMIC-IV membership-inference audit (`ΔAUC +0.0468` 9B / `+0.0248` 4B vs. zero-shot base controls, threshold `≤ 0.05`). **Osler-9B** has no `lm_head` (cannot generate free text); **Osler-4B** yielded `0/300` verbatim matches and `20/20` token-identical base generation with its adapter disabled.
 - **Honest limitations:**
   - `Osler-9B` ties (does not beat) its `d3-flash` base on Medical Exams (`0.7322` vs. `0.7335`) and External Panel (`0.5927` vs. `0.5899`), and trails `pplx-27B` on hard multi-step QA (`MedXpertQA`, `MMLU-Pro Health`).
   - `Osler-4B` trades ~1 pt vs. its `pplx-flash` base on External Panel (`0.5502` vs. `0.5615`) and Medical Exams (`0.6728` vs. `0.6835`) for large EHR/docs gains and improved Brier on 4 of 5 headline sets.
@@ -90,17 +90,16 @@ For production HTTP serving of **Osler-9B**, use **vLLM Semantic Router** (`vllm
 
 ---
 
-## Key Documentation & Artifacts
+## Repository Layout
 
-- **Real-World Clinical Decision Examples:** [docs/examples.md](docs/examples.md)
-- **Unified 14-Model Leaderboard:** [docs/leaderboard.md](docs/leaderboard.md) and [loops/osler_rc0/LEADERBOARD.md](loops/osler_rc0/LEADERBOARD.md)
-- **Paper Drafting Guide (self-contained):** [docs/paper/PAPER_GUIDE.md](docs/paper/PAPER_GUIDE.md)
-- **Reporting Database (DuckDB, 21 aggregate tables):** [docs/paper/osler_rc0_reporting.duckdb](docs/paper/osler_rc0_reporting.duckdb)
-- **Pareto Frontier & Paired Comparisons:** [loops/osler_rc0/PARETO.md](loops/osler_rc0/PARETO.md)
-- **MIMIC PHI / Memorisation Audit:** [loops/osler_rc0/AUDIT.md](loops/osler_rc0/AUDIT.md)
-- **Synthesis & Model Cards:** [loops/osler_rc0/FINDINGS.md](loops/osler_rc0/FINDINGS.md), [MODEL_CARD_9B.md](loops/osler_rc0/MODEL_CARD_9B.md), [MODEL_CARD_4B.md](loops/osler_rc0/MODEL_CARD_4B.md)
-- **Benchmark Schema & Program Plan:** [docs/benchmark/schema.md](docs/benchmark/schema.md), [docs/plans/PROGRAM.md](docs/plans/PROGRAM.md)
-- **Operating Guide:** [AGENTS.md](AGENTS.md)
+- [`site/`](site/) — Landing page & interactive two-tier leaderboard (GitHub Pages + HF Static Space)
+- [`src/meddecide/`](src/meddecide/) — Core schema, model adapters, trainer, calibration, evaluation, and synthetic data modules
+- [`scripts/`](scripts/) — Training, evaluation, calibration, latency, PHI audit, and submission scripts
+- [`configs/`](configs/) — Experiment and model configurations
+- [`tests/`](tests/) — Unit test suite
+- [`docs/examples.md`](docs/examples.md) — Real-world clinical decision examples across `noul`, `choice`, and `score`
+- [`docs/leaderboard.md`](docs/leaderboard.md) — Unified 14-model × 9-frozen-set evaluation leaderboard
+- [`docs/benchmark/`](docs/benchmark/) — MedDecide-Bench item schema and dataset documentation
 
 ---
 
